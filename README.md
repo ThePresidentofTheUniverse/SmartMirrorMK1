@@ -18,6 +18,11 @@ Nolan Abbott - https://github.com/ThePresidentofTheUniverse
 
 ## Requirements and Modules
 
+### APIs
+The following APIs were used for this project.
+- Open-Meteo: https://open-meteo.com/
+- IP Geolocation: https://ip-api.com/
+
 ## Program Features
 
 ## Configrations
