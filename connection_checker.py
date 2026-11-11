@@ -9,7 +9,7 @@ def api_calling(url):
     try:
         response = requests.get(url, timeout=10)
         response.raise_for_status()
-        data = response
+        data = response.json()
         return data #Returns the data
     except requests.exceptions.HTTPError as error: #Handles the different types of HTTP errors
         #Match case that sorts through the HTTP errors
@@ -33,8 +33,7 @@ def api_calling(url):
             case 504:
                 print(f"The API \"{url}\" gateway timed out; server-side")
             case _:
-                print(f"HTTP error for \"{url}\": ", error) #Default case for if something is not matched correctly.
-            
+                print(f"HTTP error for \"{url}\": ", error) #Default case for if something is not matched correctly.      
     except JSONDecodeError:
         print(f"The server for API \"{url}\" did not return valid JSON")
     except requests.exceptions.Timeout:

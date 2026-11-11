@@ -15,9 +15,9 @@ from weather_checker import grab_data
 
 
 def main():
-    ipv4 = grab_data()
+    weather_data, regionName, city = grab_data()
 
-    print(ipv4)
+    print(weather_data, regionName, city)
 
 if __name__ == "__main__":
     main()
