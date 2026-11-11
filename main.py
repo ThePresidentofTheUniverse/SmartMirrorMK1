@@ -5,8 +5,8 @@
 # End Date.........:
 # Section..........: 2 at 10am
 # GitHub Repo......: https://github.com/ThePresidentofTheUniverse/SmartMirrorMK1
-# Description......: This is the SmartMirrorMK1 project.
+# Description......: This is the SmartMirrorMK1 project, which includes multiple features.
 #              
 # Features...:
 # TODO: CREATE LIST OF FEATURES
-#***********************************************************************************************************************/
+#***********************************************************************************************************************
