@@ -10,3 +10,14 @@
 # Features...:
 # TODO: CREATE LIST OF FEATURES
 #***********************************************************************************************************************
+
+from weather_checker import grab_data
+
+
+def main():
+    ipv4 = grab_data()
+
+    print(ipv4)
+
+if __name__ == "__main__":
+    main()

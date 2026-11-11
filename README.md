@@ -22,6 +22,7 @@ Nolan Abbott - https://github.com/ThePresidentofTheUniverse
 The following APIs were used for this project.
 - Open-Meteo: https://open-meteo.com/
 - IP Geolocation: https://ip-api.com/
+- ipify: https://api.ipify.org
 
 ## Program Features
 
