@@ -1,0 +1,13 @@
+/*This file is used to maintain the style of the front-end page.*/
+
+.message {
+    font-weight: 600;
+    color: red;
+}
+
+/*HTML STYLE RULES*/
+html{
+    background-color: blue;
+}
+
+/*BODY STYLE RULES*/
