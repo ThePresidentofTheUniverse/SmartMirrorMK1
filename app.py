@@ -1,18 +1,14 @@
 #This is used for the front-end side of the mirror.
+import os
+from flask import (Flask, render_template) #Imports the required module for visuals
+from routes import pages#Ports over the pages from routes.py
 
-from flask_bootstrap import Bootstrap5 #To improve the look of the application, we are using bootstrap.
-from flask import Flask #Imports the required module for visuals
-from flask import render_template #Allows html to be read in this project.
+#Builds the application
+def create_app():
+    app = Flask(__name__)
+    secret = os.urandom(12).hex()
+    app.secret_key = secret #Stores the secret key so the program can function
 
-
-app = Flask(__name__)
-
-bootstrap = Bootstrap5(app)
-
-@app.route("/smartmirror/")
-@app.route("/smartmirror/<name>")
-def home(name = None):
-    return render_template(
-        "front_end.html",
-        name=name
-    )
+    #Grabs data and boots it up.
+    app.register_blueprint(pages)
+    return app

@@ -1,7 +1,8 @@
 <!--This is the code that is used on the front-end side of this program, making everything look pretty.-->
 
 <!doctype html>
-<html lang="en">
+<!--This is for toggling dark and light mode-->
+<html lang="en" class="text-bg-dark p-3">
     <head>
         {% block head %}
         <!-- Required meta tags -->
@@ -10,23 +11,23 @@
 
         {% block styles %}
             <!-- Bootstrap CSS -->
-            {{ bootstrap.load_css() }}
-            <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='site.css')}}" />
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+            <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='visuals.css')}}" />
         {% endblock %}
 
-        <title>Smart Mirror MK1</title>
+        <title>{{title | default('Smart Mirror Program')}}</title>
         {% endblock %}
     </head>
     <body>
-        <!-- Your page content -->
+        <!--bootstrap script-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        
         <main>
-        <p class="h1">h1. Bootstrap Heading</p>
+        <p class="h1 text-bg-dark p-3">{{test | default('I am broken')}}</p>
         {% block content %}{% endblock %}
         </main>
 
         {% block scripts %}
-            <!-- Optional JavaScript -->
-            {{ bootstrap.load_js() }}
         {% endblock %}
     </body>
 </html>

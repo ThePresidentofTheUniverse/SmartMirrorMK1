@@ -19,7 +19,7 @@ Nolan Abbott - https://github.com/ThePresidentofTheUniverse
 ## Requirements and Modules
 Here is a list of the modules required to install for the program to function as intended.
 - Requests (python -m pip install requests)
-- Flask (python -m pip install flask)
+- Flask (python -m pip install flask) || run with command (flask --app app run) || if debugging run (flask --app app run --debug)
 - Bootstrap (Just for documentation purposes) || https://getbootstrap.com/docs/6.0/getting-started/install/
 - bootstrap-flask (pip install -U bootstrap-flask) || https://bootstrap-flask.readthedocs.io/en/stable/
 

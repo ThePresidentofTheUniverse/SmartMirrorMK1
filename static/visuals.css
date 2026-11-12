@@ -1,13 +1,8 @@
 /*This file is used to maintain the style of the front-end page.*/
+/*Bootstrap is also used as well, but that is applied strictly to html*/
 
-.message {
-    font-weight: 600;
-    color: red;
-}
+/*ROOT STYLE RULES*/
 
 /*HTML STYLE RULES*/
-html{
-    background-color: blue;
-}
 
 /*BODY STYLE RULES*/
