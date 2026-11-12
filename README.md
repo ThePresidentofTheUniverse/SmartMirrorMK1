@@ -21,7 +21,6 @@ Here is a list of the modules required to install for the program to function as
 - Requests (python -m pip install requests)
 - Flask (python -m pip install flask) || run with command (flask --app app run) || if debugging run (flask --app app run --debug)
 - Bootstrap (Just for documentation purposes) || https://getbootstrap.com/docs/6.0/getting-started/install/
-- bootstrap-flask (pip install -U bootstrap-flask) || https://bootstrap-flask.readthedocs.io/en/stable/
 
 ### APIs & other non-Python stuff
 The following APIs were used for this project.
@@ -37,11 +36,16 @@ The following APIs were used for this project.
 ## Known Problems & Solutions
 
 ## Known Bugs, Issues and Problems
+-Initial bootup can be funky. To fix, disable line 25 on main.py and then re-enable it on the next run.
 
 ## Artificial Intelligence Disclosure
-During this project, I used artifical when absolutely stuck on new concepts that I was not unsure of or could not find proper information on, this includes:
+During this project, I used artifical intelligence when absolutely stuck on new concepts that I was not unsure of or could not find proper information on, this includes:
 - nested dictionaries (looked like JSON, so I was lost).
 - Troubleshooting SQLite queries.
+- Understanding and learning how Javascript works, its purpose and when to use it.
+- Learning and understanding when a systemd service should be used.
+
+When using artificial intelligence, it is important to use it in a manner to where you can still explain what it is doing and why. I have found that it works exceptionally well for learning when treating it as a tutor or an advanced browser. In my case, most of the coding was done by me still, where artificial intelligence was used in conjunction with sources like Stack Overflow, Reddit, W3Schools and official documentation provided by the APIs and systems I have ended up using in this project.
 
 ---
 [Back to Top](#smart-mirror-mk1)

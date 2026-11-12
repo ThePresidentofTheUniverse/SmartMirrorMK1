@@ -2,7 +2,7 @@
 
 <!doctype html>
 <!--This is for toggling dark and light mode-->
-<html lang="en" class="text-bg-dark p-3">
+<html lang="en">
     <head>
         {% block head %}
         <!-- Required meta tags -->
@@ -16,6 +16,8 @@
         {% endblock %}
 
         <title>{{title | default('Smart Mirror Program')}}</title>
+        <!--pulling Javascript for time-->
+        <script src="{{url_for('static', filename='javascript/current_time.js')}}" defer></script>
         {% endblock %}
     </head>
     <body>
@@ -23,11 +25,13 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         
         <main>
-        <p class="h1 text-bg-dark p-3">{{test | default('I am broken')}}</p>
+        <h1>{{test | default('I am broken')}}</h1>
+        <p id="clock">--:--:--</p>
         {% block content %}{% endblock %}
         </main>
 
         {% block scripts %}
+        
         {% endblock %}
     </body>
 </html>

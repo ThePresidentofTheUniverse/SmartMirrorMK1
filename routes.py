@@ -14,15 +14,3 @@ def index():
         title="Smart Mirror MK1",
         test="This is how data is passed through."
     )
-
-
-#Simple test to see how a light/dark mode works
-@pages.get("/toggle-theme")
-def toggle_theme():
-    current_theme = session.get("theme")
-    if current_theme == "dark":
-        session["theme"] = "light"
-    else:
-        session["theme"] = "dark"
-
-    return redirect(request.args.get("current_page"))

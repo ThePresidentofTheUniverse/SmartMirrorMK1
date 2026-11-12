@@ -13,7 +13,7 @@
 
 from weather_checker import grab_data #Used to grab weather data
 import database #Used to store, retrieve and create tables and database.
-import json
+import app
 
 
 
@@ -27,13 +27,14 @@ def main():
 
     rows = database.weather_retrieval() #Retreives the weather data
 
-    for row in rows:
-        print(row)
-
-    #COMPLETED: GOT SQLite basically working
-    #TODO: Get Flask set up so we can see how that looks.
+    #builds the application
+    service = app.create_app()
+    #Runs the application
+    service.run()
 
     #print(weather_data, regionName, city)
+
+
 
 if __name__ == "__main__":
     main()

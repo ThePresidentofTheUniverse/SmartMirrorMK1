@@ -2,7 +2,71 @@
 /*Bootstrap is also used as well, but that is applied strictly to html*/
 
 /*ROOT STYLE RULES*/
+:root {
+    --accent: #12544F;
+    --bs-body-bg: #092328;
+    --bs-body-color: #8BBB92;
+    --bs-boarder-color: #2A835F;
+    --bs-body-font-family: "Oxanium", system-ui, sans-serif;
+    font-weight: 400;
+}
+
+/*Header Style Rules*/
+h1{
+    font-weight: 800;
+}
 
 /*HTML STYLE RULES*/
 
 /*BODY STYLE RULES*/
+
+/*CUSTOM FONTS*/
+@font-face {
+  font-family: "Oxanium";
+  src: url("/static/fonts/Oxanium-ExtraLight.woff") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("/static/fonts/Oxanium-Light.woff") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("/static/fonts/Oxanium-Regular.woff") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("/static/fonts/Oxanium-Medium.woff") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("/static/fonts/Oxanium-SemiBold.woff") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("/static/fonts/Oxanium-Bold.woff") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("/static/fonts/Oxanium-ExtraBold.woff") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
