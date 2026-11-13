@@ -18,6 +18,11 @@
         <title>{{title | default('Smart Mirror Program')}}</title>
         <!--pulling Javascript for time-->
         <script src="{{url_for('static', filename='javascript/current_time.js')}}" defer></script>
+        <!--Pulling javascript for weather-->
+        <script type="application/json" id="weather-data">
+            {{ weather | tojson }}
+        </script>
+        <script src="{{ url_for('static', filename='javascript/weather_update.js') }}" defer></script>
         {% endblock %}
     </head>
     <body>
@@ -25,8 +30,51 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         
         <main>
-        <h1>{{test | default('I am broken')}}</h1>
-        <p id="clock">--:--:--</p>
+        <section class="top-label">
+            <h1 id="clock">--:--:--</h1>
+        </section>
+        <section class="weather-board">
+            <div class="weather-now">
+                <h2 class="weather-header">Current Weather</h2>
+                <p>Temperature: <span id="hour0-temp">--</span>°</p>
+                <p>Wind Speed: <span id="hour0-wind_speed">--</span>MPH</p>
+                <p>Wind Direction: <span id="hour0-wind_direction">--</span></p>
+                <p>Chances of Rain: <span id="hour0-rain">--</span>%</p>
+                <p>Chances of Showers: <span id="hour0-showers">--</span>%</p>
+                <p>Chances of Snow: <span id="hour0-snowfall">--</span>%</p>
+                <p>UV Index: <span id="hour0-uv">--</span></p>
+
+                
+            </div>
+              <div class="weather-later">
+                <h3 class="weather-header">1 Hour From Now</h3>
+                <p>Temperature: <span id="hour1-temp">--</span>°</p>
+                <p>Wind Speed: <span id="hour1-wind_speed">--</span>MPH</p>
+                <p>Wind Direction: <span id="hour1-wind_direction">--</span></p>
+                <p>Chances of Rain: <span id="hour1-rain">--</span>%</p>
+                <p>Chances of Showers: <span id="hour1-showers">--</span>%</p>
+                <p>Chances of Snow: <span id="hour1-snowfall">--</span>%</p>
+                <p>UV Index: <span id="hour1-uv">--</span></p>
+
+            </div>
+            <div class="weather-later">
+                <h4 class="weather-header">2 Hours From Now</h4>
+                <p>Temperature: <span id="hour2-temp">--</span>°</p>
+                <p>Wind Speed: <span id="hour2-wind_speed">--</span>MPH</p>
+                <p>Wind Direction: <span id="hour2-wind_direction">--</span></p>
+                <p>Chances of Rain: <span id="hour2-rain">--</span>%</p>
+                <p>Chances of Showers: <span id="hour2-showers">--</span>%</p>
+                <p>Chances of Snow: <span id="hour2-snowfall">--</span>%</p>
+                <p>UV Index: <span id="hour2-uv">--</span></p>
+                
+            </div>
+
+            <div>
+                <h2>Weather Recommendations:</h2>
+            </div>
+        
+        </section>
+        
         {% block content %}{% endblock %}
         </main>
 

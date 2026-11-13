@@ -1,9 +1,11 @@
 #This python file handles all of the SQL and database stuff for the program
+from config import DB_PATH #The path to the database
 import sqlite3 #This allows me to not have to use a full-fledge database system (e.g. Postgres, MariaDB), acting as a database for just this program.
+from datetime import datetime #Allows me to query based off of the current hour.
 
 # This function is used to build the inital tables used for the program.
 def table_builder():
-    conn = sqlite3.connect("smartmirror.db") #Connects to the database. Automatically creates the DB if it does not exist
+    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
 
     #Builds the weather table.
@@ -32,7 +34,7 @@ def table_builder():
 
 #Inserts the data from weather_checker into the table
 def weather_insertion(weather_data):
-    conn = sqlite3.connect("smartmirror.db") #Connects to the database. Automatically creates the DB if it does not exist
+    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
 
     #Build the initial insert statement.
@@ -74,12 +76,13 @@ def weather_insertion(weather_data):
 
 #Retrieves the data from the weather table.
 def weather_retrieval():
-    conn = sqlite3.connect("smartmirror.db") #Connects to the database. Automatically creates the DB if it does not exist
+    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
+    #conn.row_factory = sqlite3.Row #rows now know their name
     cursor = conn.cursor() #Allows queries to be executed
 
-    #TEMPORARY: THIS GRABS ALL DATA. SHOULD ONLY GRAB FIRST THREE HOURS.
-    cursor.execute("SELECT * FROM weather_data") #Calls the data
-
+    #This grabs data for now and the next two hours.
+    hour = datetime.now()
+    cursor.execute(f"SELECT * FROM weather_data WHERE hour >= {hour.hour} AND hour <= {hour.hour + 2} ") #Calls the data
     rows = cursor.fetchall() #stores the selected data
     
     conn.close() #Closes the connection to the database.
@@ -93,7 +96,7 @@ def weather_retrieval():
 
 # Used to clear the data in table for new data to be inserted.
 def weather_refresh():
-    conn = sqlite3.connect("smartmirror.db") #Connects to the database. Automatically creates the DB if it does not exist
+    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
 
     for number in range(1,24):

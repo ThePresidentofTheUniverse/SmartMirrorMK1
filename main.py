@@ -10,7 +10,7 @@
 # Features...:
 # TODO: CREATE LIST OF FEATURES
 #***********************************************************************************************************************
-
+from config import DB_PATH #Grabs the relative file path for the database
 from weather_checker import grab_data #Used to grab weather data
 import database #Used to store, retrieve and create tables and database.
 import app
@@ -18,21 +18,19 @@ import app
 
 
 def main():
+    #Pulls weather data.
     weather_data, regionName, city = grab_data()
-
     #THIS SECTION WORKS WITH THE SQLite DATABASE AND TABLES
     database.table_builder() #Executes the function to create tables for the database. Also builds the database as well if not detected.
     database.weather_refresh() #Clears the table, so new data does not over-flow.
     database.weather_insertion(weather_data)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
 
-    rows = database.weather_retrieval() #Retreives the weather data
+    weather_rows = database.weather_retrieval() #Retreives the weather data for the first three hours
 
     #builds the application
-    service = app.create_app()
+    service = app.create_app(DB_PATH)
     #Runs the application
     service.run()
-
-    #print(weather_data, regionName, city)
 
 
 

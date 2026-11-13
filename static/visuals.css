@@ -15,10 +15,63 @@
 h1{
     font-weight: 800;
 }
+h2{
+  font-weight: 700;
+}
+h3{
+  font-weight: 600;
+}
+h4{
+  font-weight: 500;
+}
+
+.weather-header{
+  text-align: center;
+}
 
 /*HTML STYLE RULES*/
 
 /*BODY STYLE RULES*/
+
+/*MAIN STYLE RULES*/
+
+/*SECTION STYLE RULES*/
+section.top-label{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom-style: solid;
+}
+
+section.weather-board{
+  margin-top: 1em;
+  width: 50%;
+  float: left;
+  align-items: flex-start;
+  border-style: solid;
+  border-radius: 20px;
+}
+
+/*DIV STYLE RULES*/
+div.weather-now{
+  margin: 1em;
+  margin-right: -.5em;
+  width: 50%;
+  float: left;
+  align-items: flex-start;
+  border-style: solid;
+  border-radius: 20px;
+}
+
+div.weather-later{
+  margin: 1em;
+  margin-left: -.5em;
+  width: 45%;
+  float: right;
+  align-items: flex-start;
+  border-style: solid;
+  border-radius: 20px;
+}
 
 /*CUSTOM FONTS*/
 @font-face {

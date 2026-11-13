@@ -43,6 +43,7 @@ During this project, I used artifical intelligence when absolutely stuck on new 
 - nested dictionaries (looked like JSON, so I was lost).
 - Troubleshooting SQLite queries.
 - Understanding and learning how Javascript works, its purpose and when to use it.
+- Did a lot of heavy lifting initially when it came to understanding how to pass data between javascript and flask.
 - Learning and understanding when a systemd service should be used.
 
 When using artificial intelligence, it is important to use it in a manner to where you can still explain what it is doing and why. I have found that it works exceptionally well for learning when treating it as a tutor or an advanced browser. In my case, most of the coding was done by me still, where artificial intelligence was used in conjunction with sources like Stack Overflow, Reddit, W3Schools and official documentation provided by the APIs and systems I have ended up using in this project.
