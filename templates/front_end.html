@@ -13,6 +13,7 @@
             <!-- Bootstrap CSS -->
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
             <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='visuals.css')}}" />
+            <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
         {% endblock %}
 
         <title>{{title | default('Smart Mirror Program')}}</title>
@@ -66,7 +67,7 @@
                 <p>Chances of Showers: <span id="hour2-showers">--</span>%</p>
                 <p>Chances of Snow: <span id="hour2-snowfall">--</span>%</p>
                 <p>UV Index: <span id="hour2-uv">--</span></p>
-                
+
             </div>
 
             <div>
