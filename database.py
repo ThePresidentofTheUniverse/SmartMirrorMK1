@@ -1,7 +1,9 @@
 #This python file handles all of the SQL and database stuff for the program
 from config import DB_PATH #The path to the database
 import sqlite3 #This allows me to not have to use a full-fledge database system (e.g. Postgres, MariaDB), acting as a database for just this program.
+from contextlib import closing 
 from datetime import datetime #Allows me to query based off of the current hour.
+from daily_philosophy import grab_philosophy_data #Used to grab philosophy data
 
 # This function is used to build the inital tables used for the program.
 def table_builder():
@@ -9,7 +11,6 @@ def table_builder():
     cursor = conn.cursor() #Allows queries to be executed
 
     #Builds the weather table.
-    #NOTE TO SELF: hour should be subtracted by one to account for auto-incrementing.
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS weather_data (
         hour INTEGER PRIMARY KEY,
@@ -22,6 +23,16 @@ def table_builder():
         wind_direction VARCHAR(5),
         uv_index FLOAT
         )
+    """)
+
+    #Builds the philosophy table (Since the API is smaller, I want to store the 15 records in-case it goes down) The idea_id is stored so when a new random philosophy is grabbed, it can verify that the id is different.
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS stored_philosophy_data (
+    id INTEGER PRIMARY KEY,
+    idea_id INTEGER,
+    quote TEXT,
+    author VARCHAR(100)
+    )
     """)
 
     conn.commit() #Applies the changes
@@ -47,8 +58,6 @@ def weather_insertion(weather_data):
         #Pull cardinal direction
         cardinal = wind_direction(weather_data["hourly"]["wind_direction_10m"][number])
 
-
-
         value_start = "(" #Start of the value
         #Create an organized data for insert statement.
         value_data = str(number) + ", " + str(weather_data["hourly"]["temperature_2m"][number]) + ", " + str(weather_data["hourly"]["cloud_cover"][number]) + ", "+ str(weather_data["hourly"]["wind_speed_10m"][number]) + ", "+ str(weather_data["hourly"]["rain"][number]) + ", "+ str(weather_data["hourly"]["showers"][number]) + ", "+ str(weather_data["hourly"]["snowfall"][number]) + ", "+ "\'"+cardinal+"\'" + ", " + str(weather_data["hourly"]["uv_index"][number])
@@ -69,6 +78,49 @@ def weather_insertion(weather_data):
     conn.commit() #Applies the changes
 
     conn.close() #Closes the connection to the database.
+
+#Inserts initial data from daily_philosophy
+def philosophy_insertion():
+    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
+    cursor = conn.cursor() #Allows queries to be executed
+
+    #Checks total rows inserted
+    cursor.execute("SELECT COUNT(*) FROM stored_philosophy_data")
+    for row in cursor.fetchall():
+        post_id = row[0]    
+
+    #Inserts up to 15 random philosophy quotes into the table if there is not 15 of them.
+    if(post_id != 15):
+ 
+        #Keeps adding rows until 15 are stored.
+        id_list = [] #Initialize null list
+        rows = [] #Initialize null list
+        while post_id < 15:
+            philosophy_data = grab_philosophy_data() #This forces the number to reroll each time.
+
+            if philosophy_data["id"] in id_list:
+                print("Duplicate id grabbed; skipping over it.") #Preventing duplicate entries
+            else:
+                id_list.append(philosophy_data["id"]) #Adds id to list
+                rows.append(philosophy_data) #Adds philosophy data to list
+                post_id += 1
+
+        rows["idea_id"] = rows.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
+        #Current error: TypeError: list indices must be integers or slices, not str
+
+        for row in rows:
+            print(row)
+
+        #NOTE: data seems to be getting stored, but not in the format it is needed to be stored in.
+        #with closing(sqlite3.connect(DB_PATH)) as conn:
+        #    with conn: #Commits on success, rolls back on error
+        #        cursor.executemany(#This allows me to execute a large sum a values once, using the question marks as place-holders
+        #            "INSERT INTO stored_philosophy_data (idea_id, quote, author) VALUES (:idea_id, :quote, :author)", rows)
+
+    else: #Used to update a single row of new data randomly
+         update_statement = ""
+
+
 
 #----------------------------------
 #RETREIVE STATEMENTS FOR TABLES
