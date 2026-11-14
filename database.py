@@ -105,22 +105,18 @@ def philosophy_insertion():
                 rows.append(philosophy_data) #Adds philosophy data to list
                 post_id += 1
 
-        rows["idea_id"] = rows.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
-        #Current error: TypeError: list indices must be integers or slices, not str
-
+        #Updates the key in each row in the dictionary
         for row in rows:
-            print(row)
+            row["idea_id"] = row("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
 
         #NOTE: data seems to be getting stored, but not in the format it is needed to be stored in.
-        #with closing(sqlite3.connect(DB_PATH)) as conn:
-        #    with conn: #Commits on success, rolls back on error
-        #        cursor.executemany(#This allows me to execute a large sum a values once, using the question marks as place-holders
-        #            "INSERT INTO stored_philosophy_data (idea_id, quote, author) VALUES (:idea_id, :quote, :author)", rows)
+        with closing(sqlite3.connect(DB_PATH)) as conn:
+            with conn: #Commits on success, rolls back on error
+                cursor.executemany(#This allows me to execute a large sum a values once, using the question marks as place-holders
+                    "INSERT INTO stored_philosophy_data (idea_id, quote, author) VALUES (:idea_id, :quote, :author)", rows)
 
     else: #Used to update a single row of new data randomly
          update_statement = ""
-
-
 
 #----------------------------------
 #RETREIVE STATEMENTS FOR TABLES
