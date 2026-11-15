@@ -147,8 +147,13 @@ def weather_refresh():
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
 
-    for number in range(1,24):
-        cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
+    #used to prevent crash if table is empty.
+    cursor.execute("SELECT COUNT(*) FROM weather_data")
+    for row in cursor.fetchall():
+        post_id = row[0]   
+    if (post_id > 0): #This is used to prevent the table from deleting nothing, which prevents crashing.
+        for number in range(1,24):
+            cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
 
     conn.commit() #Applies the changes
     conn.close() #Closes the connection to the database.

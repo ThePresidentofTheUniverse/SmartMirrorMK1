@@ -19,13 +19,15 @@ import app
 
 def main():
     #Pulls weather data.
-    #weather_data, regionName, city = grab_data()
+    weather_data, regionName, city = grab_data()
     #THIS SECTION WORKS WITH THE SQLite DATABASE AND TABLES
+
     database.table_builder() #Executes the function to create tables for the database. Also builds the database as well if not detected.
-    #database.weather_refresh() #Clears the table, so new data does not over-flow.
-    #database.weather_insertion(weather_data)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
-    #database.weather_retrieval() #Retreives the weather data for the first three hours
-    database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
+    database.weather_refresh() #Clears the table, so new data does not over-flow.
+    database.weather_insertion(weather_data)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
+    database.weather_retrieval() #Retreives the weather data for the first three hours
+    
+    #database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
 
     #builds the application
     #service = app.create_app(DB_PATH)
