@@ -107,13 +107,17 @@ def philosophy_insertion():
 
         #Updates the key in each row in the dictionary
         for row in rows:
-            row["idea_id"] = row("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
+            row["idea_id"] = row.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
+            row["quote"] = row.pop("quote")
+            row["author"] = row.pop("author")
 
         #NOTE: data seems to be getting stored, but not in the format it is needed to be stored in.
-        with closing(sqlite3.connect(DB_PATH)) as conn:
-            with conn: #Commits on success, rolls back on error
-                cursor.executemany(#This allows me to execute a large sum a values once, using the question marks as place-holders
-                    "INSERT INTO stored_philosophy_data (idea_id, quote, author) VALUES (:idea_id, :quote, :author)", rows)
+        
+        insert_statement = "INSERT INTO stored_philosophy_data (idea_id, quote, author) VALUES (:idea_id, :quote, :author)"
+        cursor.executemany(insert_statement, rows)
+
+        conn.commit()
+        conn.close()
 
     else: #Used to update a single row of new data randomly
          update_statement = ""
