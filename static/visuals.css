@@ -73,6 +73,17 @@ div.weather-later{
   border-radius: 20px;
 }
 
+div.weather-recommendations{
+  margin: 1em;
+  margin-right: -.5em;
+  width: 50%;
+  float: left;
+  align-items: flex-start;
+  border-style: solid;
+  border-radius: 20px;
+  height: 19.85em;
+}
+
 /*CUSTOM FONTS*/
 @font-face {
   font-family: "Oxanium";

@@ -31,9 +31,11 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         
         <main>
+        <!--Clock function-->
         <section class="top-label">
             <h1 id="clock">--:--:--</h1>
         </section>
+        <!--Weather board-->
         <section class="weather-board">
             <div class="weather-now">
                 <h2 class="weather-header">Current Weather</h2>
@@ -69,11 +71,14 @@
                 <p>UV Index: <span id="hour2-uv">--</span></p>
 
             </div>
-
-            <div>
+            <div class="weather-recommendations">
                 <h2>Weather Recommendations:</h2>
+
             </div>
-        
+        </section>
+        <!--Philosophy Quote-->
+        <section>
+            <p>{{philosophy | default('Keep your head down and work hard until it looks effortless.')}}</p>
         </section>
         
         {% block content %}{% endblock %}
