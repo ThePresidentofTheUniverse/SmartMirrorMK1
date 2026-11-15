@@ -1,9 +1,9 @@
 #This script is used to allow the daily philosophy module to function.
 from connection_checker import api_calling
-import random #Used to generate a random number
+from randomizers import philosophy_randomization
 
 def grab_philosophy_data():
-    num = random.randrange(1, 254) #Generates a random number based on the total amount of quotes there are.
+    num = philosophy_randomization()
     #This grabs a random idea from the philosophy api
     philosophy_data = api_calling(f"https://philosophyapi.pythonanywhere.com/api/ideas/{num}/")
 

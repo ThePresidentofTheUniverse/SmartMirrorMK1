@@ -4,7 +4,7 @@ import sqlite3 #This allows me to not have to use a full-fledge database system 
 from contextlib import closing 
 from datetime import datetime #Allows me to query based off of the current hour.
 from daily_philosophy import grab_philosophy_data #Used to grab philosophy data
-import random #Used to generate a random number
+from randomizers import daily_randomization #Used to handle randomizations easier.
 
 # This function is used to build the inital tables used for the program.
 def table_builder():
@@ -54,7 +54,7 @@ def weather_insertion(weather_data):
 
     #Iterates through each item and stores it in weather table
 
-    for number in range(1,24):
+    for number in range(1,26):
 
         #Pull cardinal direction
         cardinal = wind_direction(weather_data["hourly"]["wind_direction_10m"][number])
@@ -64,7 +64,7 @@ def weather_insertion(weather_data):
         value_data = str(number) + ", " + str(weather_data["hourly"]["temperature_2m"][number]) + ", " + str(weather_data["hourly"]["cloud_cover"][number]) + ", "+ str(weather_data["hourly"]["wind_speed_10m"][number]) + ", "+ str(weather_data["hourly"]["rain"][number]) + ", "+ str(weather_data["hourly"]["showers"][number]) + ", "+ str(weather_data["hourly"]["snowfall"][number]) + ", "+ "\'"+cardinal+"\'" + ", " + str(weather_data["hourly"]["uv_index"][number])
 
         #creates insert statement correctly.
-        if number >= 23:
+        if number >= 25:
             completed_value = value_start + value_data + ")"
         else:
             completed_value = value_start + value_data + "), "
@@ -111,8 +111,6 @@ def philosophy_insertion():
             row["idea_id"] = row.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
             row["quote"] = row.pop("quote")
             row["author"] = row.pop("author")
-
-        #NOTE: data seems to be getting stored, but not in the format it is needed to be stored in.
         
         insert_statement = "INSERT INTO stored_philosophy_data (idea_id, quote, author) VALUES (:idea_id, :quote, :author)"
         cursor.executemany(insert_statement, rows)
@@ -134,8 +132,9 @@ def philosophy_insertion():
                 philosophy_data["idea_id"] = philosophy_data.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
                 philosophy_data["quote"] = philosophy_data.pop("quote")
                 philosophy_data["author"] = philosophy_data.pop("author")
-                #Generate random number to replace data randomly
-                number = random.randrange(1, 15)
+                
+                #Used to randomly insert data based on the date.
+                number = daily_randomization("philosophy_replace")
                 #Write update statement for SQLite.
                 update_statement = f"UPDATE stored_philosophy_data SET idea_id = (:idea_id), quote = (:quote), author = (:author) WHERE id = {number}"
 
@@ -150,12 +149,12 @@ def philosophy_insertion():
 #----------------------------------
 
 #Retrieves the data from the weather table.
-def weather_retrieval():
+def weather_retrieval(now=None):
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
 
     #This grabs data for now and the next two hours.
-    hour = datetime.now()
+    hour = now or datetime.now()
     cursor.execute(f"SELECT * FROM weather_data WHERE hour >= {hour.hour} AND hour <= {hour.hour + 2} ") #Calls the data
     rows = cursor.fetchall() #stores the selected data
     
@@ -164,13 +163,14 @@ def weather_retrieval():
     return rows #Returns the data.
 
 #Retrieves data from one of the rows from the philosophy table
+#Grab a random id and pull it from the table
 def philosophy_retrieval():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = lambda cursor, row: row[0]
     c = conn.cursor()
 
-    #Grab a random id and pull it from the table
-    number = random.randrange(1,15)
+    #Grabs data randomly based on the date.
+    number = daily_randomization("philosophy")
     #Found an effective way to pull the data and then return it.
     quote_list = c.execute(f"SELECT quote FROM stored_philosophy_data WHERE id = {number}").fetchall()
     quote = quote_list[0]
@@ -194,7 +194,7 @@ def weather_refresh():
     for row in cursor.fetchall():
         post_id = row[0]   
     if (post_id > 0): #This is used to prevent the table from deleting nothing, which prevents crashing.
-        for number in range(1,24):
+        for number in range(1,26):
            cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
 
     conn.commit() #Applies the changes

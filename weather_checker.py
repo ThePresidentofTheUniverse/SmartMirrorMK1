@@ -10,6 +10,6 @@ def grab_data():
     #RegionName correlates to state in the USA
 
     #This grabs the weather data that needs to be returned.
-    weather_data = api_calling(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&hourly=temperature_2m,cloud_cover,wind_speed_10m,rain,showers,snowfall,wind_direction_10m,uv_index&current=showers,snowfall,rain,cloud_cover,wind_speed_10m,wind_direction_10m,temperature_2m&forecast_days=1&wind_speed_unit=mph&precipitation_unit=inch&temperature_unit=fahrenheit")
+    weather_data = api_calling(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&hourly=temperature_2m,cloud_cover,wind_speed_10m,rain,showers,snowfall,wind_direction_10m,uv_index&current=showers,snowfall,rain,cloud_cover,wind_speed_10m,wind_direction_10m,temperature_2m&forecast_days=2&wind_speed_unit=mph&precipitation_unit=inch&temperature_unit=fahrenheit")
 
     return weather_data, regionName, city

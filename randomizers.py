@@ -1,0 +1,30 @@
+#This file is used to store all of the randomization functions that are present in this project.
+import datetime
+import random
+
+#Used for the random philosophy data grabbing.
+def philosophy_randomization():
+        num = random.randrange(1, 254) #Generates a random number based on the total amount of quotes there are.
+        return num
+
+#Used to handle randomization daily
+def daily_randomization(section):
+
+    match(section):
+
+        case "philosophy": #used for grabbing daily philosophy quotes
+            random.seed(str(datetime.date.today()))
+            number = random.randrange(1,15)
+            return(number)
+        case "philosophy_replace":
+            random.seed(str(datetime.datetime.now()))
+            number = random.randrange(1,15)
+            return(number)
+        case "tasks": #used for grabbing a set of daily tasks.
+            random.seed(str(datetime.date.today()))
+            number = random.randrange(1,30)
+            return number
+        case _: #Defaults to one if there is a section not included.
+            number = random.randrange(1,1) 
+            return number
+        

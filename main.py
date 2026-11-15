@@ -38,5 +38,4 @@ if __name__ == "__main__":
 
 #TODO: Lets tackle DAILY TASKS next.
 #TODO LATER: Cut down weather section on program and make it show bare minimum (i.e. if chance of rain, show that, other-wise just show temp)
-#TODO LATER LATER: Fix the weather section to where it shows the two hours of next day (only relevant at night, but still relevant.)
 #TODO EVEN LATER: Do something with the region name and city, pass it through to the weather section.

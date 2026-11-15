@@ -40,11 +40,12 @@ function renderWeather(weather) {
 }
 
 /*Essentially, this allows the program and javascript to continue while it waits for the network/system to grab the proper data. It temporarily stores placeholders while waiting.*/
-async function refresh(){
-    const raw = JSON.parse(document.getElementById("weather-data").textContent);
-    renderWeather(nameColumns(raw));
+async function refresh() {
+    const res = await fetch("/api/weather");
+    const data = await res.json();
+    renderWeather((nameColumns(data)));
 }
 
 /*From my understanding, this is strictly for updating the webpage, anything back-end, like calling the APIs still needs to be done with a systemd service.*/
 refresh(); /*Immediately calls the data from the functions, so we do not have to wait for a second initially*/
-setInterval(refresh, 1800000); /*Calls this function oonce, every 1800000 milliseconds (30 minutes), constantly*/
+setInterval(refresh, 60000); /*Calls this function once, every 1 minute, constantly (Doing this on the DB-side, so this isn't even hitting the API.)*/
