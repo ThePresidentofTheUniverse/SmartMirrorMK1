@@ -28,11 +28,12 @@ def main():
     #database.weather_retrieval() #Retreives the weather data for the first three hours
 
     database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
+    database.philosophy_retrieval()#Retrieves the data for the philosophy 
 
     #builds the application
-    #service = app.create_app(DB_PATH)
+    service = app.create_app(DB_PATH)
     #Runs the application
-    #service.run()
+    service.run()
 
 
 

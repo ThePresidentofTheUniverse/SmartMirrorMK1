@@ -4,6 +4,7 @@ import sqlite3 #This allows me to not have to use a full-fledge database system 
 from contextlib import closing 
 from datetime import datetime #Allows me to query based off of the current hour.
 from daily_philosophy import grab_philosophy_data #Used to grab philosophy data
+import random #Used to generate a random number
 
 # This function is used to build the inital tables used for the program.
 def table_builder():
@@ -119,8 +120,30 @@ def philosophy_insertion():
         conn.commit()
         conn.close()
 
-    else: #Used to update a single row of new data randomly
-         update_statement = ""
+    else: #Used to update a single row of new data at random, inserting new data, at random.
+        cursor.execute("SELECT idea_id FROM stored_philosophy_data") #Call idea_id from data
+        current_idea_id = cursor.fetchall()
+
+        philosophy_data = "" #Store data externally.
+        #Loops if the same data is grabbed, only inserting it once it is confirmed to be unique.
+        loop = True
+        while loop:
+            philosophy_data = grab_philosophy_data() #This grabs the data at random once.
+            if philosophy_data["id"] not in current_idea_id:
+                #Updates the key in the data it grabbed
+                philosophy_data["idea_id"] = philosophy_data.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
+                philosophy_data["quote"] = philosophy_data.pop("quote")
+                philosophy_data["author"] = philosophy_data.pop("author")
+                #Generate random number to replace data randomly
+                number = random.randrange(1, 15)
+                #Write update statement for SQLite.
+                update_statement = f"UPDATE stored_philosophy_data SET idea_id = (:idea_id), quote = (:quote), author = (:author) WHERE id = {number}"
+
+                #Execute and save update
+                cursor.execute(update_statement, philosophy_data)
+                conn.commit()
+                conn.close()
+                loop = False #Kill loop
 
 #----------------------------------
 #RETREIVE STATEMENTS FOR TABLES
@@ -129,7 +152,6 @@ def philosophy_insertion():
 #Retrieves the data from the weather table.
 def weather_retrieval():
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
-    #conn.row_factory = sqlite3.Row #rows now know their name
     cursor = conn.cursor() #Allows queries to be executed
 
     #This grabs data for now and the next two hours.
@@ -141,6 +163,17 @@ def weather_retrieval():
 
     return rows #Returns the data.
 
+#Retrieves data from one of the rows from the philosophy table
+def philosophy_retrieval():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    #Grab a random id and pull it from the table
+    number = random.randrange(1,15)
+    cursor.execute(f"SELECT quote, author FROM stored_philosophy_data WHERE id = {number}")
+    data = cursor.fetchall() #Stores the selected data
+    conn.close()
+    return data #Returns the data.
 
 #----------------------------------
 #DELETE STATEMENTS FOR TABLES
