@@ -24,6 +24,7 @@
             {{ weather | tojson }}
         </script>
         <script src="{{ url_for('static', filename='javascript/weather_update.js') }}" defer></script>
+        <!--Pulling Javascript for Philosophy-->
         {% endblock %}
     </head>
     <body>
@@ -57,7 +58,6 @@
                 <p>Chances of Rain: <span id="hour1-rain">--</span>%</p>
                 <p>Chances of Showers: <span id="hour1-showers">--</span>%</p>
                 <p>Chances of Snow: <span id="hour1-snowfall">--</span>%</p>
-                <p>UV Index: <span id="hour1-uv">--</span></p>
 
             </div>
             <div class="weather-later">
@@ -68,7 +68,6 @@
                 <p>Chances of Rain: <span id="hour2-rain">--</span>%</p>
                 <p>Chances of Showers: <span id="hour2-showers">--</span>%</p>
                 <p>Chances of Snow: <span id="hour2-snowfall">--</span>%</p>
-                <p>UV Index: <span id="hour2-uv">--</span></p>
 
             </div>
             <div class="weather-recommendations">
@@ -77,8 +76,10 @@
             </div>
         </section>
         <!--Philosophy Quote-->
-        <section>
-            <p>{{philosophy | default('Keep your head down and work hard until it looks effortless.')}}</p>
+        <section class="quote-board">
+            <h3 class="center-quote">Quote of the Day</h3>
+            <p class="center-quote">{{quote | default('The fear of imperfection will make you stagnant.')}}</p>
+            <p class="center-quote">{{author | default('Nolan Abbott')}}</p>
         </section>
         
         {% block content %}{% endblock %}

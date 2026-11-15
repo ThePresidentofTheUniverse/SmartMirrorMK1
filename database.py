@@ -166,14 +166,19 @@ def weather_retrieval():
 #Retrieves data from one of the rows from the philosophy table
 def philosophy_retrieval():
     conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
+    conn.row_factory = lambda cursor, row: row[0]
+    c = conn.cursor()
 
     #Grab a random id and pull it from the table
     number = random.randrange(1,15)
-    cursor.execute(f"SELECT quote, author FROM stored_philosophy_data WHERE id = {number}")
-    data = cursor.fetchall() #Stores the selected data
+    #Found an effective way to pull the data and then return it.
+    quote_list = c.execute(f"SELECT quote FROM stored_philosophy_data WHERE id = {number}").fetchall()
+    quote = quote_list[0]
+    author_list = c.execute(f"SELECT author FROM stored_philosophy_data WHERE id = {number}").fetchall()
+    author = author_list[0]
+    
     conn.close()
-    return data #Returns the data.
+    return quote, author #Returns the data.
 
 #----------------------------------
 #DELETE STATEMENTS FOR TABLES
@@ -190,7 +195,7 @@ def weather_refresh():
         post_id = row[0]   
     if (post_id > 0): #This is used to prevent the table from deleting nothing, which prevents crashing.
         for number in range(1,24):
-            cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
+           cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
 
     conn.commit() #Applies the changes
     conn.close() #Closes the connection to the database.

@@ -1,5 +1,5 @@
 #Used to handle the different functions for the front-end side of things.
-from flask import (session, Blueprint, render_template, redirect, request, jsonify, current_app)
+from flask import (Blueprint, render_template, jsonify, current_app)
 from database import (weather_retrieval, philosophy_retrieval) #Pulls the sql function to retrieve the weather.
 
 #Ussed to find and handle the templates and their css pages.
@@ -13,11 +13,13 @@ api = Blueprint("api", __name__, url_prefix="/api")
 @pages.route("/")
 def index():
     weather_data = weather_retrieval()
+    quote, author = philosophy_data()
     return render_template(
         "front_end.html",
         title="Smart Mirror MK1",
         weather=weather_data,
-        philosophy=philosophy_quote
+        quote=quote,
+        author=author
     )
 
 #Weather Forecast for now and the next two hours
@@ -27,7 +29,7 @@ def weather_data():
 
 #Philosophy quote and its author
 @api.route("/philosophy")
-def philosophy_quote():
-    #TODO: Just JSONIFY this and push it through Javascript to make it functional.
-    data = philosophy_retrieval(current_app.config["DB_PATH"])
-    return data
+def philosophy_data():
+    #Calls the data in list format and returns the relevant items from the list.
+    quote, author = philosophy_retrieval()
+    return quote, author

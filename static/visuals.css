@@ -21,6 +21,9 @@ h2{
 h3{
   font-weight: 600;
 }
+h3.center-quote{
+  text-align: center;
+}
 h4{
   font-weight: 500;
 }
@@ -45,11 +48,23 @@ section.top-label{
 
 section.weather-board{
   margin-top: 1em;
-  width: 50%;
+  width: 40%;
+  font-size: medium;
   float: left;
   align-items: flex-start;
   border-style: solid;
   border-radius: 20px;
+}
+
+section.quote-board{
+  margin-top: 1em;
+  width: 50%;
+  max-width: 25em;
+  float: right;
+  font-size: small;
+  align-items: flex-start;
+  border-style: solid;
+  border-radius: 20px;   
 }
 
 /*DIV STYLE RULES*/
@@ -66,7 +81,7 @@ div.weather-now{
 div.weather-later{
   margin: 1em;
   margin-left: -.5em;
-  width: 45%;
+  width: 40%;
   float: right;
   align-items: flex-start;
   border-style: solid;
@@ -82,6 +97,11 @@ div.weather-recommendations{
   border-style: solid;
   border-radius: 20px;
   height: 19.85em;
+}
+
+/* PARAGRAPH STYLE RULES */
+p.center-quote{
+  text-align: center;
 }
 
 /*CUSTOM FONTS*/

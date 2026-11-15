@@ -1,10 +1,10 @@
-/*Give each of the un-named rows a name*/
+/*Give each of the un-named columns a name*/
 const COLUMNS = ["hour", "temperature", "cloud_coverage", "wind_speed", "rain", "showers", "snowfall", "wind_direction", "uv_index"]
 
 /*Binds the names to the rows*/
-function nameRows(rawRows) {
-    return rawRows.map(row =>
-        Object.fromEntries(COLUMNS.map((name, i) => [name, row[i]]))
+function nameColumns(rawColumns) {
+    return rawColumns.map(column =>
+        Object.fromEntries(COLUMNS.map((name, i) => [name, column[i]]))
     );
 }
 
@@ -40,11 +40,10 @@ function renderWeather(weather) {
 }
 
 /*Essentially, this allows the program and javascript to continue while it waits for the network/system to grab the proper data. It temporarily stores placeholders while waiting.*/
-function refresh(){
+async function refresh(){
     const raw = JSON.parse(document.getElementById("weather-data").textContent);
-    renderWeather(nameRows(raw));
+    renderWeather(nameColumns(raw));
 }
-//ASYNC TEMP REMOVED
 
 /*From my understanding, this is strictly for updating the webpage, anything back-end, like calling the APIs still needs to be done with a systemd service.*/
 refresh(); /*Immediately calls the data from the functions, so we do not have to wait for a second initially*/
