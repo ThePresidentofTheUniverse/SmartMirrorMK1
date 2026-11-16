@@ -20,6 +20,7 @@ Nolan Abbott - https://github.com/ThePresidentofTheUniverse
 Here is a list of the modules required to install for the program to function as intended.
 - Requests (python -m pip install requests)
 - Flask (python -m pip install flask) || run with command (flask --app app run) || if debugging run (flask --app app run --debug)
+- PyYAML (python -m pip install pyyaml)
 - Bootstrap (Just for documentation purposes) || https://getbootstrap.com/docs/6.0/getting-started/install/
 - This site that helped me with understanding handling SQLite data: https://therenegadecoder.com/code/how-to-convert-sqlite3-rows-into-python-objects/
 

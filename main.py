@@ -10,17 +10,17 @@
 # Features...:
 # TODO: CREATE LIST OF FEATURES
 #***********************************************************************************************************************
-from config import DB_PATH #Grabs the relative file path for the database
+from config import * #Grabs the relative file path for the database
 from weather_checker import grab_data #Used to grab weather data
 import database #Used to store, retrieve and create tables and database.
-import app
+import app #Used to run the application
+
 
 
 
 def main():
     #Pulls weather data.
     weather_data, regionName, city = grab_data()
-    #THIS SECTION WORKS WITH THE SQLite DATABASE AND TABLES
 
     database.table_builder() #Executes the function to create tables for the database. Also builds the database as well if not detected.
     database.weather_refresh() #Clears the table, so new data does not over-flow.

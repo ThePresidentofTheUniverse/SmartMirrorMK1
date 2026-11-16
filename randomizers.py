@@ -21,10 +21,12 @@ def daily_randomization(section):
             number = random.randrange(1,15)
             return(number)
         case "tasks": #used for grabbing a set of daily tasks.
-            random.seed(str(datetime.date.today()))
-            number = random.randrange(1,30)
+            #random.seed(str(datetime.date.today()))
+            number = random.randrange(1,15)
+            return number
+        case "true_random_task":
+            number = random.randrange(1,6)
             return number
         case _: #Defaults to one if there is a section not included.
             number = random.randrange(1,1) 
             return number
-        

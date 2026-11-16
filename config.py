@@ -6,3 +6,5 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 #Overrides the directory location
 DB_PATH = os.environ.get("SMARTMIRROR_DB", str(BASE_DIR / "smartmirror.db"))
+
+TASK_PATH = os.environ.get("TASKS_YAML", str(BASE_DIR / "tasks.yaml"))

@@ -56,6 +56,16 @@ section.weather-board{
   border-radius: 20px;
 }
 
+section.task-board{
+  margin-top: 1em;
+  width: 50%;
+  max-width: 40em;
+  float: right;
+  align-items: flex-start;
+  border-style: solid;
+  border-radius: 20px;
+}
+
 section.quote-board{
   margin-top: 1em;
   width: 50%;
