@@ -73,9 +73,6 @@ def task_reader():
             daily_length += 1
             total_tasks += 1
 
-
-
-
         today_length = 1
         today_task = ""
         #Insert the weekday tasks into a list
@@ -165,6 +162,5 @@ def task_reader():
             
         else:
             print("No tasks were added to the random category.")
-        
-
+    #Returning the lengths, because they are used in flask later for the for-loops
     return tasks_today

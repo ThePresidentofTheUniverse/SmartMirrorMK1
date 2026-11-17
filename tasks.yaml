@@ -17,17 +17,17 @@ weekly: #Tasks that only appear on specific days of the week.
   sunday:
     sunday_one:
       name: "Do the laundry"
-      completion: 1
+      completion: 1.00
       type: "goal"
     sunday_two:
       name: "Eat at a local restaurant"
-      completion: 1
+      completion: 1.00
       type: "goal"
   monday:
   tuesday:
     tuesday_one:
       name: "Take out trash"
-      completion: 1
+      completion: 1.00
       type: "goal"
   wednesday:
     wednesday_one:
@@ -36,31 +36,31 @@ weekly: #Tasks that only appear on specific days of the week.
       type: "goal"
     wednesday_two:
       name: "Do the dishes"
-      completion: 1
+      completion: 1.00
       type: "goal"
   thursday:
     thursday_one:
       name: "Walk the family dog in the morning and evening"
-      completion: 2
+      completion: 2.00
       type: "goal"
   friday:
     friday_one:
       name: "Take a relaxing bath"
-      completion: 1
+      completion: 1.00
       type: "goal"
   saturday:
     saturday_one:
       name: "Purchase groceries"
-      completion: 1
+      completion: 1.00
       type: "goal"
     saturday_two:
       name: "Clean the floors"
-      completion: 1
+      completion: 1.00
       type: "goal"
 random: #Random selection of tasks that fill up left-over slots
   random_one:
     name: "Call or talk to a friend"
-    completion: 1
+    completion: 1.00
     type: "goal"
   random_two:
     name: "Jog 1 mile today"
@@ -72,19 +72,19 @@ random: #Random selection of tasks that fill up left-over slots
     type: "goal"
   random_four:
     name: "Do 25 push-ups"
-    completion: 25
+    completion: 25.00
     type: "goal"
   random_five:
     name: "Write 500 words about anything"
-    completion: 500
+    completion: 500.00
     type: "goal"
   random_six:
     name: "Stretch for a few minutes, three times today"
-    completion: 3
+    completion: 3.00
     type: "goal"
   random_seven:
     name: "Buy a soda from a gas station or convenience store"
-    completion: 1
+    completion: 1.00
     type: "goal"
   random_eight:
     name: "Keep your screen-time under two hours today"
@@ -92,7 +92,7 @@ random: #Random selection of tasks that fill up left-over slots
     type: "limit"
   random_nine:
     name: "Drink zero energy drinks today"
-    completion: 0 #Will succeed by default unless marked.
+    completion: 0.00 #Will succeed by default unless marked.
     type: "limit"
   random_ten:
     name: "Play video-games for no more than an hour today"
@@ -100,21 +100,21 @@ random: #Random selection of tasks that fill up left-over slots
     type: "limit"
   random_eleven: 
     name: "Cook or bake something something you have never made before"
-    completion: 1
+    completion: 1.00
     type: "goal"
   random_twelve:
     name: "Eat no junk food for today"
-    completion: 0 #Will succeed by default unless marked
+    completion: 0.00 #Will succeed by default unless marked
     type: "limit"
   random_thirteen:
     name: "Drink no more than two cups of coffee"
-    completion: 2 #Will fail if it both are marked off.
+    completion: 2.00 #Will fail if it both are marked off.
     type: "limit"
   random_fourteen:
     name: "Have zero sugar with all coffee you drink today"
-    completion: 0 #Will succeed by default unless marked
+    completion: 0.00 #Will succeed by default unless marked
     type: "limit"
   random_fifteen:
     name: "Take a break from social media for today"
-    completion: 0 #Will succeed by default unless marked
+    completion: 0.00 #Will succeed by default unless marked
     type: "limit"

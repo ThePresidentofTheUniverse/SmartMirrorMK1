@@ -22,7 +22,7 @@ def index():
         weather=weather_data,
         quote=quote,
         author=author,
-        tasks=tasks_today
+        tasks=tasks_today,
     )
 
 #GOT DATA MOVED OVER PROPERLY, NOW NEED TO PARSE THE JSON IN JAVASCRIPT.

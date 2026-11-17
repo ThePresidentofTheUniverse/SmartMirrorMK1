@@ -4,12 +4,21 @@ from connection_checker import api_calling #Custom function for checking connect
 def grab_data():
 
     ipv4JSON = api_calling("https://api.ipify.org?format=json") #Grabs the public ip from the device.
+    print(ipv4JSON)
     ipv4 = ipv4JSON["ip"] #Grabs relevant data from JSON
+    print(ipv4)
     location = api_calling(f"http://ip-api.com/json/{ipv4}")#Grabs the lat and lon of the public IP address
+    print(location)
     lat, lon, regionName, city = location["lat"], location["lon"], location["regionName"], location["city"]#Separates them into their correct values
     #RegionName correlates to state in the USA
+    print(lat)
+    print(lon)
+    print(regionName)
+    print(city)
 
     #This grabs the weather data that needs to be returned.
     weather_data = api_calling(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&hourly=temperature_2m,cloud_cover,wind_speed_10m,rain,showers,snowfall,wind_direction_10m,uv_index&current=showers,snowfall,rain,cloud_cover,wind_speed_10m,wind_direction_10m,temperature_2m&forecast_days=2&wind_speed_unit=mph&precipitation_unit=inch&temperature_unit=fahrenheit")
 
+    for weather in weather_data:
+        print(weather)
     return weather_data, regionName, city

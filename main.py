@@ -14,7 +14,8 @@ from config import * #Grabs the relative file path for the database
 from weather_checker import grab_data #Used to grab weather data
 import database #Used to store, retrieve and create tables and database.
 import app #Used to run the application
-
+import daily_tasks
+import daily_tasks
 
 
 
@@ -22,22 +23,38 @@ def main():
     #Pulls weather data.
     weather_data, regionName, city = grab_data()
 
+    for weather in weather_data:
+        print(weather)
+
     database.table_builder() #Executes the function to create tables for the database. Also builds the database as well if not detected.
     database.weather_refresh() #Clears the table, so new data does not over-flow.
     database.weather_insertion(weather_data)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
 
     database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
 
+    tasks = daily_tasks.task_reader()
+    database.tasks_refresh()
+    database.tasks_insertion(tasks)
+
+
     #builds the application
     service = app.create_app(DB_PATH)
     #Runs the application
     service.run()
 
+#ORDER OF DATA TRANSFER TO TASK and SQLite
+#1: Tap box/button on html, fire click event
+#2: JS event handler (function) sends a fetch request with POST to route
+#3: Route validates the request
+#4: Route function does a calculation and sends the data to SQLite (thru an update function)
+#5: Route function collects data from SQLite and sends new data back to JS
+#6: JS updates the data immediately, showing a proper response
+
+
 if __name__ == "__main__":
     main()
 
-#TODO PLAN: the data is getting parsed as correct as possible, with them containing unique IDs, I now need to figure out how to parse the data in Javascript using a similar
-#method to what I did with weather.
+#NOTICE: I LEFT THE PRINT STATEMENTS IN TO DETERMINE WHERE NONE TYPE IS GETTING RETURNED AT.
 
 
 #TODO: Lets tackle DAILY TASKS next.

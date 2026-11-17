@@ -36,6 +36,15 @@ def table_builder():
     )
     """)
 
+    #Builds the task table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS daily_tasks_data (
+    id VARCHAR(100) PRIMARY KEY,
+    completion_progress FLOAT,
+    type VARCHAR(10)
+    )
+    """)
+
     conn.commit() #Applies the changes
 
     conn.close() #Closes the connection to the database.
@@ -144,6 +153,18 @@ def philosophy_insertion():
                 conn.close()
                 loop = False #Kill loop
 
+#Inserts daily task data into the table. This is used to track the progress of the data
+def tasks_insertion(task_data):
+    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
+    cursor = conn.cursor() #Allows queries to be executed
+
+
+    insert_statement = "INSERT INTO daily_tasks_data (id, completion_progress, type) VALUES (:id, 0.00, :type)"
+    cursor.executemany(insert_statement, task_data)
+
+    conn.commit() #Applies the changes
+    conn.close() #Closes the connection to the DB
+
 #----------------------------------
 #RETREIVE STATEMENTS FOR TABLES
 #----------------------------------
@@ -200,6 +221,20 @@ def weather_refresh():
     conn.commit() #Applies the changes
     conn.close() #Closes the connection to the database.
 
+def tasks_refresh():
+    conn = sqlite3.connect(DB_PATH) #Connects to the DB
+    cursor = conn.cursor() #Allowsd queries to be executed
+
+    #used to prevent crash if table is empty.
+    cursor.execute("SELECT COUNT(*) FROM daily_tasks_data")
+    for row in cursor.fetchall():
+        post_id = row[0]
+    if (post_id > 0): #This ia used to prevent the table from deleting nothing.
+        for number in range(1,7):
+            cursor.execute(f"DELETE FROM daily_tasks_data")
+
+    conn.commit() #Applies the changes
+    conn.close() #Closes the connection
 
 #-------------------
 #HELPER FUNCTIONS
