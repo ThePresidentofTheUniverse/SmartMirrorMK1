@@ -78,7 +78,17 @@
             <area class="right">
                 <!--Daily Tasks-->
                 <section class="task-board">
-                    <p>{{ tasks | default('failed to pull daily tasks for today')}}</p>
+                    <h3 class="right-task">Daily Tasks</h3>
+                        <!--for loop to create the un-ordered task list-->
+                        <ul>
+                            {%for i in range(0, )%}
+                            <li></li>
+                            {%endfor%}
+                        </ul>
+                    <h3 class="right-task">Weekday Tasks</h3>
+                    <!--for loop to create the un-ordered task list-->
+                    <h3 class="right-task">Random Tasks</h3>
+                    <!--for loop to create the un-ordered task list-->
                 </section>
                 <!--Philosophy Quote-->
                 <section class="quote-board">

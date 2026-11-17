@@ -24,6 +24,10 @@ h3{
 h3.center-quote{
   text-align: center;
 }
+h3.right-task{
+  text-align: right;
+}
+
 h4{
   font-weight: 500;
 }
@@ -31,6 +35,8 @@ h4{
 .weather-header{
   text-align: center;
 }
+
+
 
 /*HTML STYLE RULES*/
 
