@@ -2,8 +2,9 @@
 import yaml #Used to read the config file for daily tasks.
 import datetime #Used to grab today's weekday
 from randomizers import daily_randomization
+from config import TASK_PATH
 
-def task_reader(tasks_path):
+def task_reader():
 
     current_time = datetime.datetime.now()
     daynumber = current_time.weekday()
@@ -34,19 +35,20 @@ def task_reader(tasks_path):
         else:
             number_list.append(rand)
 
-    print(number_list)
-
     total_tasks = 0 #Determines how many tasks are currently being stored.
     tasks_today = [] #Stores the tasks for today in a list.
 
-    with open(tasks_path, 'r') as y:
+    with open(TASK_PATH, 'r') as y:
         tasks = yaml.load(y, Loader=yaml.SafeLoader)
 
         #Inserts the daily tasks into a list
-        daily_tasks = tasks["daily"]
         daily_length = 1
         daily_task = ""
-        while (daily_length - 1) < len(daily_tasks) and total_tasks < 6: #Prevents more than six being stored.
+        if tasks["daily"] is not None: #Prevents None from being added in.
+            daily_tasks = tasks["daily"]
+        else:
+            daily_tasks = [] #init a empty dict instead to prevent nonetype from being added.
+        while (daily_length - 1) < 3 and total_tasks < 6: #Prevents more than six being stored.
 
             #Allows me to easily add in the daily tasks through a match-case.
             match (daily_length):
@@ -65,16 +67,23 @@ def task_reader(tasks_path):
                 case _:
                     daily_task = "daily_one"
 
+            daily_tasks[daily_task]['id'] = daily_task
             tasks_today.append(daily_tasks[daily_task])
 
             daily_length += 1
             total_tasks += 1
 
-        #Insert the weekday tasks into a list
-        today_tasks = tasks["weekly"][weekday]
+
+
+
         today_length = 1
         today_task = ""
-        while (today_length - 1) < len(today_tasks) and total_tasks < 6: #Prevents more than six being stored.
+        #Insert the weekday tasks into a list
+        if tasks["weekly"][weekday] is not None: #Prevents None from being added in.
+            weekday_tasks = tasks["weekly"][weekday]
+        else:
+            weekday_tasks = [] #init a empty dict instead to prevent nonetype from being added.
+        while (today_length - 1) < len(weekday_tasks) and total_tasks < 6: #Prevents more than six being stored.
 
             #Allows me to add in the weekday tasks easily through a match-case.
             match(today_length):
@@ -92,58 +101,70 @@ def task_reader(tasks_path):
                     today_task = f"{weekday}_six"
                 case _:
                     today_task = f"{weekday}_one"
-            tasks_today.append(today_tasks[today_task])
+            
+            weekday_tasks[today_task]['id'] = today_task
+            tasks_today.append(weekday_tasks[today_task])
             today_length += 1
             total_tasks += 1
 
-
         #Insert the random tasks into a list
-        random_tasks = []
-        while total_tasks != 6:
+    
+        if tasks["random"] is not None: #Prevents None from being added in.
+            random_tasks = []
+
+            rand_id_track = []
+            while total_tasks != 6:
                 random_selection = daily_randomization("true_random_task")
                 chosen_number = number_list[random_selection]
+                if chosen_number in rand_id_track:
+                    print("preventing duplicate entry")
+                else:
+                    rand_id_track.append(chosen_number)
+                  #Adds in the random tasks through assigning their correct name.
+                    match (chosen_number):
+                        case 1:
+                            chosen_number = "random_one"
+                        case 2:
+                            chosen_number = "random_two"
+                        case 3:
+                            chosen_number = "random_three"
+                        case 4:
+                            chosen_number = "random_four"
+                        case 5:
+                            chosen_number = "random_five"
+                        case 6:
+                            chosen_number = "random_six"
+                        case 7:
+                            chosen_number = "random_seven"
+                        case 8:
+                            chosen_number = "random_eight"
+                        case 9:
+                            chosen_number = "random_nine"
+                        case 10:
+                            chosen_number = "random_ten"
+                        case 11:
+                            chosen_number = "random_eleven"
+                        case 12:
+                            chosen_number = "random_twelve"
+                        case 13:
+                            chosen_number = "random_thirteen"
+                        case 14:
+                            chosen_number = "random_fourteen"
+                        case 15:
+                            chosen_number = "random_fifteen"
+                        case _:
+                            chosen_number = "random_one"
+                    tasks["random"][chosen_number]["id"] = chosen_number
+                    random_tasks.append(tasks["random"][chosen_number])
+                    print(rand_id_track)
+                    total_tasks+= 1
 
-                #Adds in the random tasks through assigning their correct name.
-                match (chosen_number):
-                    case 1:
-                        chosen_number = "random_one"
-                    case 2:
-                        chosen_number = "random_two"
-                    case 3:
-                        chosen_number = "random_three"
-                    case 4:
-                        chosen_number = "random_four"
-                    case 5:
-                        chosen_number = "random_five"
-                    case 6:
-                        chosen_number = "random_six"
-                    case 7:
-                        chosen_number = "random_seven"
-                    case 8:
-                        chosen_number = "random_eight"
-                    case 9:
-                        chosen_number = "random_nine"
-                    case 10:
-                        chosen_number = "random_ten"
-                    case 11:
-                        chosen_number = "random_eleven"
-                    case 12:
-                        chosen_number = "random_twelve"
-                    case 13:
-                        chosen_number = "random_thirteen"
-                    case 14:
-                        chosen_number = "random_fourteen"
-                    case 15:
-                        chosen_number = "random_fifteen"
-                    case _:
-                        chosen_number = "random_one"
+            for task in random_tasks: #Fills the rest of of the task list with the random tasks.
 
-
-                random_tasks.append(tasks["random"][chosen_number])
-
-                total_tasks+= 1
-
-        for task in random_tasks: #Fills the rest of of the task list with the random tasks.
-            tasks_today.append(task)
+                tasks_today.append(task)
+            
+        else:
+            print("No tasks were added to the random category.")
+        
 
     return tasks_today

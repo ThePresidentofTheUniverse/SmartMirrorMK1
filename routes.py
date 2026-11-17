@@ -1,8 +1,7 @@
 #Used to handle the different functions for the front-end side of things.
-from flask import (Blueprint, render_template, jsonify, current_app)
+from flask import (Blueprint, render_template, jsonify)
 from database import (weather_retrieval, philosophy_retrieval) #Pulls the sql function to retrieve the weather.
 from daily_tasks import task_reader
-from config import TASK_PATH
 
 #Ussed to find and handle the templates and their css pages.
 pages = Blueprint(
@@ -16,15 +15,17 @@ api = Blueprint("api", __name__, url_prefix="/api")
 def index():
     weather_data = weather_retrieval()
     quote, author = philosophy_data()
-    tasks_today = daily_task_data(TASK_PATH)
+    tasks_today = task_reader()
     return render_template(
         "front_end.html",
         title="Smart Mirror MK1",
         weather=weather_data,
         quote=quote,
         author=author,
-        task=tasks_today
+        tasks=tasks_today
     )
+
+#GOT DATA MOVED OVER PROPERLY, NOW NEED TO PARSE THE JSON IN JAVASCRIPT.
 
 #Weather Forecast for now and the next two hours
 @api.route("/weather")
@@ -40,7 +41,6 @@ def philosophy_data():
 
 #Grabs the dictionaries of the daily tasks
 @api.route("/tasks")
-def daily_task_data(task_path):
+def daily_task_data():
     #Calls in the data in a set of dictionaries
-    tasks_today = task_reader(task_path)
-    return tasks_today
+    return jsonify(task_reader())

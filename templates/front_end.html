@@ -24,7 +24,11 @@
             {{ weather | tojson }}
         </script>
         <script src="{{ url_for('static', filename='javascript/weather_update.js') }}" defer></script>
-        <!--Pulling Javascript for Philosophy-->
+        <!--Pulling Javascript for daily tasks-->
+        <script type="application/json" id="task-data">
+            {{ tasks | tojson }}
+        </script>
+        <script src="{{ url_for('static', filename='javascript/task_parse.js') }}" defer></script>
         {% endblock %}
     </head>
     <body>
@@ -74,7 +78,7 @@
             <area class="right">
                 <!--Daily Tasks-->
                 <section class="task-board">
-                    <p>{{ task | default('failed to pull daily tasks for today')}}</p>
+                    <p>{{ tasks | default('failed to pull daily tasks for today')}}</p>
                 </section>
                 <!--Philosophy Quote-->
                 <section class="quote-board">

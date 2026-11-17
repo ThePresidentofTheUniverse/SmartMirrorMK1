@@ -36,6 +36,11 @@ def main():
 if __name__ == "__main__":
     main()
 
+#TODO PLAN: the data is getting parsed as correct as possible, with them containing unique IDs, I now need to figure out how to parse the data in Javascript using a similar
+#method to what I did with weather.
+
+
 #TODO: Lets tackle DAILY TASKS next.
 #TODO LATER: Cut down weather section on program and make it show bare minimum (i.e. if chance of rain, show that, other-wise just show temp)
 #TODO EVEN LATER: Do something with the region name and city, pass it through to the weather section.
+#TODO: It appears that database refresh is still causing errors upon initial bootup for some reason.
