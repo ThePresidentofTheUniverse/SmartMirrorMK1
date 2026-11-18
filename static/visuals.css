@@ -36,7 +36,25 @@ h4{
   text-align: center;
 }
 
-
+/*Drag-Bar hiders*/
+#drag-bar-value1{
+  display: none;
+}
+#drag-bar-value2{
+  display: none;
+}
+#drag-bar-value3{
+  display: none;
+}
+#drag-bar-value4{
+  display: none;
+}
+#drag-bar-value5{
+  display: none;
+}
+#drag-bar-value6{
+  display: none;
+}
 
 /*HTML STYLE RULES*/
 

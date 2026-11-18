@@ -3,15 +3,15 @@
 daily: #Tasks that always show up
   daily_one: #How the item is identified
     name: "Complete \"Daily Exercise\" from Fitness Boxing" #Name of the task
-    completion: 1 #Status required to complete the task
+    completion: 1.00 #Status required to complete the task
     type: "goal" #Categorizes what kind of task it is.
   daily_two:
     name: "Complete three pieces of homework"
-    completion: 3
+    completion: 3.00
     type: "goal"
   daily_three:
     name: "Read at least 10 pages from any book"
-    completion: 10
+    completion: 10.00
     type: "goal"
 weekly: #Tasks that only appear on specific days of the week.
   sunday:

@@ -17,6 +17,9 @@
         {% endblock %}
 
         <title>{{title | default('Smart Mirror Program')}}</title>
+        <!--Calling for JQuery-->
+        <script src="../static/javascript/jquery-4.1.0.min.js"></script>
+
         <!--pulling Javascript for time-->
         <script src="{{url_for('static', filename='javascript/current_time.js')}}" defer></script>
         <!--Pulling javascript for weather-->
@@ -80,12 +83,12 @@
                 <section class="task-board">
                     <h3 class="right-task">Tasks for Today</h3>
                     <ul>
-                        <li><span id="task1-name">null_task</span></li>
-                        <li><span id="task2-name">null_task</span></li>
-                        <li><span id="task3-name">null_task</span></li>
-                        <li><span id="task4-name">null_task</span></li>
-                        <li><span id="task5-name">null_task</span></li>
-                        <li><span id="task6-name">null_task</span></li>
+                        <li><input id="task1-input" type="checkbox" value="input1"/><span id="task1-name">null_task</span></br><input id="dragbar1-input" type="hidden" value="input1"/><p id="drag-bar-value1">Value: <span id="task1-value">bleh</span></p></li>
+                        <li><input id="task2-input" type="checkbox" value="input2"/><span id="task2-name">null_task</span></br><input id="dragbar2-input" type="hidden" value="input2"/><p id="drag-bar-value2">Value: <span id="task2-value">bleh</span></p></li>
+                        <li><input id="task3-input" type="checkbox" value="input3"/><span id="task3-name">null_task</span></br><input id="dragbar3-input" type="hidden" value="input3"/><p id="drag-bar-value3">Value: <span id="task3-value">bleh</span></p></li>
+                        <li><input id="task4-input" type="checkbox" value="input4"/><span id="task4-name">null_task</span></br><input id="dragbar4-input" type="hidden" value="input4"/><p id="drag-bar-value4">Value: <span id="task4-value">bleh</span></p></li>
+                        <li><input id="task5-input" type="checkbox" value="input5"/><span id="task5-name">null_task</span></br><input id="dragbar5-input" type="hidden" value="input5"/><p id="drag-bar-value5">Value: <span id="task5-value">bleh</span></p></li>
+                        <li><input id="task6-input" type="checkbox" value="input6"/><span id="task6-name">null_task</span></br><input id="dragbar6-input" type="hidden" value="input6"/><p id="drag-bar-value6">Value: <span id="task6-value">bleh</span></p></li>
                     </ul>
                 </section>
                 <!--Philosophy Quote-->

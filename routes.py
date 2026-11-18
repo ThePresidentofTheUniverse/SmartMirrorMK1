@@ -42,5 +42,4 @@ def philosophy_data():
 #Grabs the dictionaries of the daily tasks
 @api.route("/tasks")
 def daily_task_data():
-    #Calls in the data in a set of dictionaries
     return jsonify(task_reader())
