@@ -1,6 +1,6 @@
 #Used to handle the different functions for the front-end side of things.
-from flask import (Blueprint, render_template, jsonify)
-from database import (weather_retrieval, philosophy_retrieval) #Pulls the sql function to retrieve the weather.
+from flask import (Blueprint, render_template, jsonify, request)
+from database import (weather_retrieval, philosophy_retrieval, tasks_update) #Pulls the sql function to retrieve the weather.
 from daily_tasks import task_reader
 
 #Ussed to find and handle the templates and their css pages.
@@ -43,3 +43,10 @@ def philosophy_data():
 @api.route("/tasks")
 def daily_task_data():
     return jsonify(task_reader())
+
+#Function that recieves the data from the daily tasks list
+@api.route("/tasks/process", methods=['POST'])
+def task_process():
+    data = request.get_json() #Retrieves the data from JS
+    #Processes the data via python
+    return jsonify(tasks_update(data))#Returns the data to Javascript

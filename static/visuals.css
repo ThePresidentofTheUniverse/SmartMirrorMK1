@@ -56,6 +56,26 @@ h4{
   display: none;
 }
 
+/*task id hiders*/
+#task_id1{
+  display: none;
+}
+#task_id2{
+  display: none;
+}
+#task_id3{
+  display: none;
+}
+#task_id4{
+  display: none;
+}
+#task_id5{
+  display: none;
+}
+#task_id6{
+  display: none;
+}
+
 /*HTML STYLE RULES*/
 
 /*BODY STYLE RULES*/

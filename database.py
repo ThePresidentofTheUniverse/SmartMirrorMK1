@@ -1,7 +1,6 @@
 #This python file handles all of the SQL and database stuff for the program
 from config import DB_PATH #The path to the database
 import sqlite3 #This allows me to not have to use a full-fledge database system (e.g. Postgres, MariaDB), acting as a database for just this program.
-from contextlib import closing 
 from datetime import datetime #Allows me to query based off of the current hour.
 from daily_philosophy import grab_philosophy_data #Used to grab philosophy data
 from randomizers import daily_randomization #Used to handle randomizations easier.
@@ -158,12 +157,30 @@ def tasks_insertion(task_data):
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
 
-
     insert_statement = "INSERT INTO daily_tasks_data (id, completion_progress, type) VALUES (:id, 0.00, :type)"
     cursor.executemany(insert_statement, task_data)
 
     conn.commit() #Applies the changes
     conn.close() #Closes the connection to the DB
+
+#A special update statement made for the tasks data table
+def tasks_update(task_data):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    #Updates the table with new user input data
+    update_statement = f"UPDATE daily_tasks_data SET completion_progress = {task_data["completion_progress"]} WHERE id = \'{str(task_data["id"])}\';"
+    cursor.execute(update_statement)
+    #Selects the data from the table to return it.
+    select_statement = f"SELECT completion_progress FROM daily_tasks_data WHERE id = \'{str(task_data["id"])}\';"
+    cursor.execute(select_statement)
+    rows = cursor.fetchall()
+
+    conn.commit()
+    conn.close()
+
+    return rows
+
 
 #----------------------------------
 #RETREIVE STATEMENTS FOR TABLES
