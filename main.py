@@ -15,7 +15,7 @@ from weather_checker import grab_data #Used to grab weather data
 import database #Used to store, retrieve and create tables and database.
 import app #Used to run the application
 import daily_tasks
-import daily_tasks
+import datetime
 
 
 
@@ -27,15 +27,14 @@ def main():
         print(weather)
 
     database.table_builder() #Executes the function to create tables for the database. Also builds the database as well if not detected.
-    database.weather_refresh() #Clears the table, so new data does not over-flow.
-    database.weather_insertion(weather_data)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
+    should_refresh = database.weather_refresh() #Clears the table, so new data does not over-flow.
+    should_refresh = database.weather_insertion(weather_data, should_refresh)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
 
     database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
 
     tasks = daily_tasks.task_reader()
-    database.tasks_refresh()
-    database.tasks_insertion(tasks)
-
+    should_refresh = database.tasks_refresh()
+    database.tasks_insertion(tasks,should_refresh)
 
     #builds the application
     service = app.create_app(DB_PATH)
@@ -43,11 +42,11 @@ def main():
     service.run()
 
 #ORDER OF DATA TRANSFER TO TASK and SQLite
-#1: Tap box/button on html, fire click event
-#2: JS event handler (function) sends a fetch request with POST to route
-#3: Route validates the request
-#4: Route function does a calculation and sends the data to SQLite (thru an update function)
-#5: Route function collects data from SQLite and sends new data back to JS
+#1: Tap box/button on html, fire click event (DONE)
+#2: JS event handler (function) sends a fetch request with POST to route (DONE)
+#3: Route validates the request (DONE)
+#4: Route function does a calculation and sends the data to SQLite (thru an update function) (DONE)
+#5: Route function collects data from SQLite and sends new data back to JS (DONE)
 #6: JS updates the data immediately, showing a proper response
 
 

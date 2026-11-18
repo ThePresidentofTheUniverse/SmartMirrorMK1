@@ -77,10 +77,14 @@ function renderTasks(task) {
     });
 }
 
+/*Initializing variables that change dynamically*/
+var buttonclicked = 0.00
+
 /*This function is used to grab the updated data when the user does something in the task list*/
 async function sendUpdate(task_input, identify_task) {
     var type = document.getElementById(task_input).type; /*Grabs the button type*/
     var task_id = document.getElementById(identify_task).textContent /*Grabs the task id*/
+    var base_id = document.getElementById(identify_task).id /*Grabs the base id from the html*/
 
     const task_update = "/api/tasks/process";
 
@@ -94,16 +98,38 @@ async function sendUpdate(task_input, identify_task) {
         }).then(response => {
             if (response.redirected) {
                 window.location = response.url
-            } else {
-                console.log("I didn't work")
             }
         })
     }
     else if (type == "button"){
+        /*This is used to send data back*/
+        buttonclicked = clickedbutton(buttonclicked)
+        fetch(task_update, {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify({id: task_id, completion_progress: buttonclicked}),
+        }).then(response => {
+            if (response.redirected) {
+                window.location = response.url
+            }
+        })
         
     }
     else if (type == "range"){
-
+        /*This is used to send data back*/
+        text_rip = base_id.split("d");
+        i = text_rip[1]
+        dragbar = document.getElementById(`dragbar${i}-input`).value;
+        fetch(task_update, {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify({id: task_id, completion_progress: dragbar}),
+        }).then(response => {
+            if (response.redirected) {
+                window.location = response.url
+            }
+        })
+        
     }
     else{
         console.log("Unknown input")
@@ -121,6 +147,19 @@ function clickedbox(elementId) {
         return number;
     }
 }
+
+/*Function used to verify how many times a button has been clicked*/
+function clickedbutton(clicked) {
+    clicked = clicked + 1
+    return clicked
+}
+
+/*Function used to verify what the range in the drag-bar has been set to*/
+function bardragged(dragged) {
+    
+    return dragged
+}
+
 
 /*Updates the data dynamically*/
 async function refresh() {

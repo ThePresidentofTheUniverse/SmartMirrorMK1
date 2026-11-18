@@ -12,6 +12,7 @@ def table_builder():
 
     #Builds the weather table.
     cursor.execute("""
+        
         CREATE TABLE IF NOT EXISTS weather_data (
         hour INTEGER PRIMARY KEY,
         temperature DOUBLE,
@@ -21,7 +22,8 @@ def table_builder():
         showers FLOAT,
         snowfall FLOAT,
         wind_direction VARCHAR(5),
-        uv_index FLOAT
+        uv_index FLOAT,
+        creation_date DATETIME
         )
     """)
 
@@ -31,7 +33,8 @@ def table_builder():
     id INTEGER PRIMARY KEY,
     idea_id INTEGER,
     quote TEXT,
-    author VARCHAR(100)
+    author VARCHAR(100),
+    creation_date DATETIME
     )
     """)
 
@@ -40,7 +43,8 @@ def table_builder():
     CREATE TABLE IF NOT EXISTS daily_tasks_data (
     id VARCHAR(100) PRIMARY KEY,
     completion_progress FLOAT,
-    type VARCHAR(10)
+    type VARCHAR(10),
+    creation_date DATETIME
     )
     """)
 
@@ -53,40 +57,43 @@ def table_builder():
 #----------------------------------
 
 #Inserts the data from weather_checker into the table
-def weather_insertion(weather_data):
-    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
-    cursor = conn.cursor() #Allows queries to be executed
+def weather_insertion(weather_data, refresh):
 
-    #Build the initial insert statement.
-    insert_statement = "INSERT INTO weather_data (hour, temperature, cloud_cover, wind_speed, rain, showers, snowfall, wind_direction, uv_index) VALUES "
+    if(refresh):
+        conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
+        cursor = conn.cursor() #Allows queries to be executed
+        date = datetime.today().strftime('%Y-%m-%d')
 
-    #Iterates through each item and stores it in weather table
+        #Build the initial insert statement.
+        insert_statement = "INSERT INTO weather_data (hour, temperature, cloud_cover, wind_speed, rain, showers, snowfall, wind_direction, uv_index, creation_date) VALUES "
 
-    for number in range(1,26):
+        #Iterates through each item and stores it in weather table
 
-        #Pull cardinal direction
-        cardinal = wind_direction(weather_data["hourly"]["wind_direction_10m"][number])
+        for number in range(1,26):
 
-        value_start = "(" #Start of the value
-        #Create an organized data for insert statement.
-        value_data = str(number) + ", " + str(weather_data["hourly"]["temperature_2m"][number]) + ", " + str(weather_data["hourly"]["cloud_cover"][number]) + ", "+ str(weather_data["hourly"]["wind_speed_10m"][number]) + ", "+ str(weather_data["hourly"]["rain"][number]) + ", "+ str(weather_data["hourly"]["showers"][number]) + ", "+ str(weather_data["hourly"]["snowfall"][number]) + ", "+ "\'"+cardinal+"\'" + ", " + str(weather_data["hourly"]["uv_index"][number])
+            #Pull cardinal direction
+            cardinal = wind_direction(weather_data["hourly"]["wind_direction_10m"][number])
 
-        #creates insert statement correctly.
-        if number >= 25:
-            completed_value = value_start + value_data + ")"
-        else:
-            completed_value = value_start + value_data + "), "
-        #Add data to insert statement
-        insert_statement = insert_statement + completed_value
+            value_start = "(" #Start of the value
+            #Create an organized data for insert statement.
+            value_data = str(number) + ", " + str(weather_data["hourly"]["temperature_2m"][number]) + ", " + str(weather_data["hourly"]["cloud_cover"][number]) + ", "+ str(weather_data["hourly"]["wind_speed_10m"][number]) + ", "+ str(weather_data["hourly"]["rain"][number]) + ", "+ str(weather_data["hourly"]["showers"][number]) + ", "+ str(weather_data["hourly"]["snowfall"][number]) + ", "+ "\'"+cardinal+"\'" + ", " + str(weather_data["hourly"]["uv_index"][number]) + ", " + f"\'{date}\'"
 
-    #Executes the insert statement
-    cursor.execute(
-        insert_statement
-    )
+            #creates insert statement correctly.
+            if number >= 25:
+                completed_value = value_start + value_data + ")"
+            else:
+                completed_value = value_start + value_data + "), "
+            #Add data to insert statement
+            insert_statement = insert_statement + completed_value
 
-    conn.commit() #Applies the changes
+        #Executes the insert statement
+        cursor.execute(
+            insert_statement
+        )
 
-    conn.close() #Closes the connection to the database.
+        conn.commit() #Applies the changes
+
+        conn.close() #Closes the connection to the database.
 
 #Inserts initial data from daily_philosophy
 def philosophy_insertion():
@@ -116,11 +123,13 @@ def philosophy_insertion():
 
         #Updates the key in each row in the dictionary
         for row in rows:
+            date = datetime.today().strftime('%Y-%m-%d')
             row["idea_id"] = row.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
             row["quote"] = row.pop("quote")
             row["author"] = row.pop("author")
+            row["creation_date"] = date
         
-        insert_statement = "INSERT INTO stored_philosophy_data (idea_id, quote, author) VALUES (:idea_id, :quote, :author)"
+        insert_statement = "INSERT INTO stored_philosophy_data (idea_id, quote, author, creation_date) VALUES (:idea_id, :quote, :author, :creation_date)"
         cursor.executemany(insert_statement, rows)
 
         conn.commit()
@@ -129,6 +138,7 @@ def philosophy_insertion():
     else: #Used to update a single row of new data at random, inserting new data, at random.
         cursor.execute("SELECT idea_id FROM stored_philosophy_data") #Call idea_id from data
         current_idea_id = cursor.fetchall()
+        date = datetime.today().strftime('%Y-%m-%d')
 
         philosophy_data = "" #Store data externally.
         #Loops if the same data is grabbed, only inserting it once it is confirmed to be unique.
@@ -136,15 +146,17 @@ def philosophy_insertion():
         while loop:
             philosophy_data = grab_philosophy_data() #This grabs the data at random once.
             if philosophy_data["id"] not in current_idea_id:
+
                 #Updates the key in the data it grabbed
                 philosophy_data["idea_id"] = philosophy_data.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
                 philosophy_data["quote"] = philosophy_data.pop("quote")
                 philosophy_data["author"] = philosophy_data.pop("author")
+                philosophy_data["creation_date"] = date
                 
                 #Used to randomly insert data based on the date.
                 number = daily_randomization("philosophy_replace")
                 #Write update statement for SQLite.
-                update_statement = f"UPDATE stored_philosophy_data SET idea_id = (:idea_id), quote = (:quote), author = (:author) WHERE id = {number}"
+                update_statement = f"UPDATE stored_philosophy_data SET idea_id = (:idea_id), quote = (:quote), author = (:author), creation_date = (:creation_date) WHERE id = {number}"
 
                 #Execute and save update
                 cursor.execute(update_statement, philosophy_data)
@@ -153,15 +165,17 @@ def philosophy_insertion():
                 loop = False #Kill loop
 
 #Inserts daily task data into the table. This is used to track the progress of the data
-def tasks_insertion(task_data):
-    conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
-    cursor = conn.cursor() #Allows queries to be executed
+def tasks_insertion(task_data, refresh):
 
-    insert_statement = "INSERT INTO daily_tasks_data (id, completion_progress, type) VALUES (:id, 0.00, :type)"
-    cursor.executemany(insert_statement, task_data)
+    if(refresh):
+        conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
+        cursor = conn.cursor() #Allows queries to be executed
 
-    conn.commit() #Applies the changes
-    conn.close() #Closes the connection to the DB
+        insert_statement = "INSERT INTO daily_tasks_data (id, completion_progress, type, creation_date) VALUES (:id, 0.00, :type, :creation_date)"
+        cursor.executemany(insert_statement, task_data)
+
+        conn.commit() #Applies the changes
+        conn.close() #Closes the connection to the DB
 
 #A special update statement made for the tasks data table
 def tasks_update(task_data):
@@ -226,32 +240,53 @@ def philosophy_retrieval():
 def weather_refresh():
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
+    date = datetime.today().strftime('%Y-%m-%d')
+    should_refresh = False
 
     #used to prevent crash if table is empty.
     cursor.execute("SELECT COUNT(*) FROM weather_data")
     for row in cursor.fetchall():
         post_id = row[0]   
     if (post_id > 0): #This is used to prevent the table from deleting nothing, which prevents crashing.
-        for number in range(1,26):
-           cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
+        cursor.execute("SELECT creation_date FROM weather_data")
+        for row in cursor.fetchall():
+            creation_date = row[0]
+        if (creation_date != date):
+            should_refresh = True
+            for number in range(1,26):
+                cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
 
     conn.commit() #Applies the changes
     conn.close() #Closes the connection to the database.
 
+    return should_refresh
+
+    
+
 def tasks_refresh():
     conn = sqlite3.connect(DB_PATH) #Connects to the DB
     cursor = conn.cursor() #Allowsd queries to be executed
+    date = datetime.today().strftime('%Y-%m-%d')
+    should_refresh = False
 
     #used to prevent crash if table is empty.
     cursor.execute("SELECT COUNT(*) FROM daily_tasks_data")
     for row in cursor.fetchall():
         post_id = row[0]
     if (post_id > 0): #This ia used to prevent the table from deleting nothing.
-        for number in range(1,7):
-            cursor.execute(f"DELETE FROM daily_tasks_data")
+
+        cursor.execute("SELECT creation_date FROM daily_tasks_data")
+        for row in cursor.fetchall():
+            creation_date = row[0]
+        if (creation_date != date):
+            should_refresh = True
+            for number in range(1,7):
+                cursor.execute(f"DELETE FROM daily_tasks_data")
 
     conn.commit() #Applies the changes
     conn.close() #Closes the connection
+
+    return should_refresh
 
 #-------------------
 #HELPER FUNCTIONS

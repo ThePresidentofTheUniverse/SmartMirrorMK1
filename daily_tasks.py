@@ -5,6 +5,7 @@ from randomizers import daily_randomization
 from config import TASK_PATH
 
 def task_reader():
+    date = datetime.datetime.today().strftime('%Y-%m-%d')
 
     current_time = datetime.datetime.now()
     daynumber = current_time.weekday()
@@ -68,6 +69,7 @@ def task_reader():
                     daily_task = "daily_one"
 
             daily_tasks[daily_task]['id'] = daily_task
+            daily_tasks[daily_task]['creation_date'] = date
             tasks_today.append(daily_tasks[daily_task])
 
             daily_length += 1
@@ -100,6 +102,7 @@ def task_reader():
                     today_task = f"{weekday}_one"
             
             weekday_tasks[today_task]['id'] = today_task
+            weekday_tasks[today_task]['creation_date'] = date
             tasks_today.append(weekday_tasks[today_task])
             today_length += 1
             total_tasks += 1
@@ -152,6 +155,7 @@ def task_reader():
                         case _:
                             chosen_number = "random_one"
                     tasks["random"][chosen_number]["id"] = chosen_number
+                    tasks["random"][chosen_number]["creation_date"] = date
                     random_tasks.append(tasks["random"][chosen_number])
                     print(rand_id_track)
                     total_tasks+= 1
