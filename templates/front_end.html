@@ -32,75 +32,91 @@
             {{ tasks | tojson }}
         </script>
         <script src="{{ url_for('static', filename='javascript/task_parse.js') }}" defer></script>
+        <!--Pulling Javascript for swatch updates-->
+        <script type="application/json" id="swatch">
+            {{ swatch | tojson }}
+        </script>
+        <script src="{{ url_for('static', filename='javascript/update_colors.js')}}" defer></script>
         {% endblock %}
     </head>
     <!--Immediately sets the swatch colors based on time of day-->
     {% if swatch == "late_evening" %}
         <style>
             :root {
-                --accent: #12544F;
-                --bs-body-bg: #092328;
-                --bs-body-color: #8BBB92;
-                --bs-boarder-color: #2A835F;
+                --accent-color: #12544F;
+                --background-color: #092328;
+                --text-color: #8BBB92;
+                --border-color: #2A835F;
             }
         </style>
     {% endif %}
     {% if swatch == "evening" %}
         <style>
             :root {
-                --accent: #B9E4E8;
-                --bs-body-bg: #071B2B;
-                --bs-body-color: #167D8D;
-                --bs-boarder-color: #EEEEEE;
+                --accent-color: #B9E4E8;
+                --background-color: #071B2B;
+                --text-color: #167D8D;
+                --border-color: #EEEEEE;
             }
         </style>
     {% endif %}
     {% if swatch == "after_noon" %}
         <style>
-            body[data-type=evening] {
-                background-color: yellow;
+            :root {
+                --accent-color: #90CAF9;
+                --background-color: #0D47A1;
+                --text-color: #2196F3;
+                --border-color: #E3F2FD;
             }
         </style>
     {% endif %}
     {% if swatch == "noon" %}
-        <style>
+        <style id="noon">
             :root {
-                --accent: #76ABAE;
-                --bs-body-bg: #EFE8DD;
-                --bs-body-color: #303841;
-                --bs-boarder-color: #FF5722;
+                --accent-color: #76ABAE;
+                --background-color: #EFE8DD;
+                --text-color: #303841;
+                --border-color: #FF5722;
             }
         </style>
     {% endif %}
     {% if swatch == "late_morning" %}
         <style>
-            
+            :root {
+                --accent-color: #B0BA99;
+                --background-color: #4E220F;
+                --text-color: #F7F1DE;
+                --border-color: #9D6638;
+            }
         </style>
     {% endif %}
     {% if swatch == "mid_morning" %}
         <style>
             :root {
-                --accent: #F3D2AF;
-                --bs-body-bg: #09251C;
-                --bs-body-color: #F8EADC;
-                --bs-boarder-color: #A55704;
+                --accent-color: #F3D2AF;
+                --background-color: #09251C;
+                --text-color: #F8EADC;
+                --border-color: #A55704;
             }
         </style>
     {% endif %}
     {% if swatch == "morning_dark" %}
         <style>
             :root {
-                --accent: #715A5A;
-                --bs-body-bg: #37353E;
-                --bs-body-color: #D3DAD9;
-                --bs-boarder-color: #44444E;
+                --accent-color: #715A5A;
+                --background-color: #37353E;
+                --text-color: #D3DAD9;
+                --border-color: #44444E;
             }
         </style>
     {% endif %}
     {% if swatch == "mid_night" %}
         <style>
-            body[data-type=evening] {
-                background-color: yellow;
+            :root {
+                --accent-color: #0B192C;
+                --background-color: #000000;
+                --text-color: #FF6500;
+                --border-color: #1E3E62;
             }
         </style>
     {% endif %}
@@ -113,7 +129,7 @@
             <section class="top-label">
                 <h1 id="clock">--:--:--</h1>
             </section>
-            <area>
+            <area class="left">
                 <!--Weather board-->
                 <section class="weather-board">
                     <div class="weather-now">
@@ -152,7 +168,7 @@
                 <!--Daily Tasks-->
                 <section class="task-board">
                     <h3 class="right-task">Tasks for Today</h3>
-                    <ul>
+                    <ul class=task-board>
                         <li id="line1"><p id="task_id1" type="hidden">--</p><input id="task1-input" type="checkbox" value="input1" onclick="sendUpdate('task1-input', 'task_id1', 'completion_id1')"/><span id="task1-name">null_task</span></br><input id="dragbar1-input" type="hidden" value="input1" onclick="sendUpdate('dragbar1-input', 'task_id1', 'completion_id1')"/><p id="drag-bar-value1">Value: <span id="task1-value">bleh</span></p><p id="completion_id1" type="hidden">--</p></li>
                         <li id="line2"><p id="task_id2" type="hidden">--</p><input id="task2-input" type="checkbox" value="input2" onclick="sendUpdate('task2-input', 'task_id2', 'completion_id2')"/><span id="task2-name">null_task</span></br><input id="dragbar2-input" type="hidden" value="input2" onclick="sendUpdate('dragbar2-input', 'task_id2', 'completion_id2')"/><p id="drag-bar-value2">Value: <span id="task2-value">bleh</span></p><p id="completion_id2" type="hidden">--</p></li>
                         <li id="line3"><p id="task_id3" type="hidden">--</p><input id="task3-input" type="checkbox" value="input3" onclick="sendUpdate('task3-input', 'task_id3', 'completion_id3')"/><span id="task3-name">null_task</span></br><input id="dragbar3-input" type="hidden" value="input3" onclick="sendUpdate('dragbar3-input', 'task_id3', 'completion_id3')"/><p id="drag-bar-value3">Value: <span id="task3-value">bleh</span></p><p id="completion_id3" type="hidden">--</p></li>

@@ -3,22 +3,25 @@
 
 /*ROOT STYLE RULES*/
 :root {
-    --accent: #12544F;
-    --bs-body-bg: #092328;
-    --bs-body-color: #8BBB92;
-    --bs-boarder-color: #2A835F;
+    --accent-color: #12544F;
+    --background-color: #092328;
+    --text-color: #8BBB92;
+    --border-color: #2A835F;
     --bs-body-font-family: "Oxanium", system-ui, sans-serif;
     font-weight: 400;
 }
 
 /*HEADER STYLE RULES*/
 h1{
+    color: var(--text-color);
     font-weight: 800;
 }
 h2{
+  color: var(--text-color);
   font-weight: 700;
 }
 h3{
+  color: var(--text-color);
   font-weight: 600;
 }
 h3.center-quote{
@@ -29,6 +32,7 @@ h3.right-task{
 }
 
 h4{
+  color: var(--text-color);
   font-weight: 500;
 }
 
@@ -97,10 +101,8 @@ h4{
 }
 
 /*BODY STYLE RULES*/
-
-/*Changing Back-ground Style Rule*/
-body [target=_blank] {
-  background-color: yellow;
+body {
+  background-color: var(--background-color);
 }
 
 /*SECTION STYLE RULES*/
@@ -108,6 +110,8 @@ section.top-label{
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--accent-color);
+  border: var(--border-color);
   border-bottom-style: solid;
 }
 
@@ -117,6 +121,7 @@ section.weather-board{
   font-size: medium;
   float: left;
   align-items: flex-start;
+  border: var(--border-color);
   border-style: solid;
   border-radius: 20px;
 }
@@ -124,9 +129,11 @@ section.weather-board{
 section.task-board{
   margin-top: 1em;
   width: 50%;
-  max-width: 40em;
+  max-width: 30em;
   float: right;
   align-items: flex-start;
+  background-color: var(--accent-color);
+  border: var(--border-color);
   border-style: solid;
   border-radius: 20px;
 }
@@ -136,8 +143,11 @@ section.quote-board{
   width: 50%;
   max-width: 25em;
   float: right;
+  position: relative;
   font-size: small;
   align-items: flex-start;
+  background-color: var(--accent-color);
+  border: var(--border-color);
   border-style: solid;
   border-radius: 20px;   
 }
@@ -149,6 +159,8 @@ div.weather-now{
   width: 50%;
   float: left;
   align-items: flex-start;
+  background-color: var(--accent-color);
+  border: var(--border-color);
   border-style: solid;
   border-radius: 20px;
 }
@@ -159,6 +171,8 @@ div.weather-later{
   width: 40%;
   float: right;
   align-items: flex-start;
+  background-color: var(--accent-color);
+  border: var(--border-color);
   border-style: solid;
   border-radius: 20px;
 }
@@ -169,15 +183,36 @@ div.weather-recommendations{
   width: 50%;
   float: left;
   align-items: flex-start;
+  background-color: var(--accent-color);
+  border: var(--border-color);
   border-style: solid;
   border-radius: 20px;
   height: 19.85em;
 }
 
 /* PARAGRAPH STYLE RULES */
+p{
+  color: var(--text-color);
+}
+
 p.center-quote{
   text-align: center;
 }
+
+/* UNORDERED LIST RULES */
+ul.task-board{
+  list-style-type: none;
+  text-align: right;
+}
+
+/*OTHER STYLE RULES I ADDED*/
+area.right{
+  float: right;
+}
+area.left{
+  float: left;
+}
+
 
 /*CUSTOM FONTS*/
 @font-face {
