@@ -189,7 +189,6 @@ def tasks_update(task_data):
     select_statement = f"SELECT completion_progress FROM daily_tasks_data WHERE id = \'{str(task_data["id"])}\';"
     cursor.execute(select_statement)
     rows = cursor.fetchall()
-
     conn.commit()
     conn.close()
 
@@ -231,6 +230,15 @@ def philosophy_retrieval():
     
     conn.close()
     return quote, author #Returns the data.
+
+#Retrieves the current progress of all of the tasks
+def task_completion_retrieval():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, completion_progress FROM daily_tasks_data;")
+    rows = cursor.fetchall()
+    conn.close()
+    return rows
 
 #----------------------------------
 #DELETE STATEMENTS FOR TABLES

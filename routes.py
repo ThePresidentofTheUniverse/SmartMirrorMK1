@@ -2,6 +2,7 @@
 from flask import (Blueprint, render_template, jsonify, request)
 from database import (weather_retrieval, philosophy_retrieval, tasks_update) #Pulls the sql function to retrieve the weather.
 from daily_tasks import task_reader
+import weather_recommendations
 
 #Ussed to find and handle the templates and their css pages.
 pages = Blueprint(
@@ -16,10 +17,12 @@ def index():
     weather_data = weather_retrieval()
     quote, author = philosophy_data()
     tasks_today = task_reader()
+    recommended = weather_recommendations.recomendations(weather_data)
     return render_template(
         "front_end.html",
         title="Smart Mirror MK1",
         weather=weather_data,
+        recommended=recommended,
         quote=quote,
         author=author,
         tasks=tasks_today

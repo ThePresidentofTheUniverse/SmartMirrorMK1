@@ -27,6 +27,9 @@ def daily_randomization(section):
         case "true_random_task":
             number = random.randrange(1,6)
             return number
+        case "weather": #Used to give a random at the end of a weather recommendation
+              number = random.randrange(1,4)
+              return number
         case _: #Defaults to one if there is a section not included.
             number = random.randrange(1,1) 
             return number

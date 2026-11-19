@@ -76,6 +76,26 @@ h4{
   display: none;
 }
 
+/*completion number hiders*/
+#completion_id1{
+  display: none;
+}
+#completion_id2{
+  display: none;
+}
+#completion_id3{
+  display: none;
+}
+#completion_id4{
+  display: none;
+}
+#completion_id5{
+  display: none;
+}
+#completion_id6{
+  display: none;
+}
+
 /*HTML STYLE RULES*/
 
 /*BODY STYLE RULES*/

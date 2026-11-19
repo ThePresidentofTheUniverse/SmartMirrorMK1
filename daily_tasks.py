@@ -3,9 +3,11 @@ import yaml #Used to read the config file for daily tasks.
 import datetime #Used to grab today's weekday
 from randomizers import daily_randomization
 from config import TASK_PATH
+from database import task_completion_retrieval
 
 def task_reader():
     date = datetime.datetime.today().strftime('%Y-%m-%d')
+    progress_adder = 0
 
     current_time = datetime.datetime.now()
     daynumber = current_time.weekday()
@@ -70,6 +72,12 @@ def task_reader():
 
             daily_tasks[daily_task]['id'] = daily_task
             daily_tasks[daily_task]['creation_date'] = date
+            #Used to load progress
+            progress = task_completion_retrieval()
+            if(progress[progress_adder][1] != 0):
+                    daily_tasks[daily_task]['progress'] = progress[progress_adder][1]
+                    progress_adder = progress_adder + 1
+            
             tasks_today.append(daily_tasks[daily_task])
 
             daily_length += 1
@@ -103,6 +111,11 @@ def task_reader():
             
             weekday_tasks[today_task]['id'] = today_task
             weekday_tasks[today_task]['creation_date'] = date
+            #Used to load progress
+            progress = task_completion_retrieval()
+            if(progress[progress_adder][1] != 0):
+                    progress_adder = progress_adder + 1
+                    weekday_tasks[today_task]['progress'] = progress[progress_adder][1]
             tasks_today.append(weekday_tasks[today_task])
             today_length += 1
             total_tasks += 1
@@ -156,6 +169,9 @@ def task_reader():
                             chosen_number = "random_one"
                     tasks["random"][chosen_number]["id"] = chosen_number
                     tasks["random"][chosen_number]["creation_date"] = date
+                    if(progress[progress_adder][1] != 0):
+                            progress_adder = progress_adder + 1
+                            tasks["random"][chosen_number]['progress'] = progress[progress_adder][1]
                     random_tasks.append(tasks["random"][chosen_number])
                     print(rand_id_track)
                     total_tasks+= 1

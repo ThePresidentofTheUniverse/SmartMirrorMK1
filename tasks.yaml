@@ -92,7 +92,7 @@ random: #Random selection of tasks that fill up left-over slots
     type: "limit"
   random_nine:
     name: "Drink zero energy drinks today"
-    completion: 0.00 #Will succeed by default unless marked.
+    completion: 1.00 #Will succeed by default unless marked.
     type: "limit"
   random_ten:
     name: "Play video-games for no more than an hour today"
@@ -104,7 +104,7 @@ random: #Random selection of tasks that fill up left-over slots
     type: "goal"
   random_twelve:
     name: "Eat no junk food for today"
-    completion: 0.00 #Will succeed by default unless marked
+    completion: 1.00 #Will succeed by default unless marked
     type: "limit"
   random_thirteen:
     name: "Drink no more than two cups of coffee"
@@ -112,9 +112,9 @@ random: #Random selection of tasks that fill up left-over slots
     type: "limit"
   random_fourteen:
     name: "Have zero sugar with all coffee you drink today"
-    completion: 0.00 #Will succeed by default unless marked
+    completion: 1.00 #Will succeed by default unless marked
     type: "limit"
   random_fifteen:
     name: "Take a break from social media for today"
-    completion: 0.00 #Will succeed by default unless marked
+    completion: 1.00 #Will succeed by default unless marked
     type: "limit"

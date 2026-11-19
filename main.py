@@ -16,6 +16,7 @@ import database #Used to store, retrieve and create tables and database.
 import app #Used to run the application
 import daily_tasks
 import datetime
+import weather_recommendations
 
 
 
@@ -31,7 +32,6 @@ def main():
     should_refresh = database.weather_insertion(weather_data, should_refresh)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
 
     database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
-
     tasks = daily_tasks.task_reader()
     should_refresh = database.tasks_refresh()
     database.tasks_insertion(tasks,should_refresh)
