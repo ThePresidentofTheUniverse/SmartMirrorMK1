@@ -1,6 +1,7 @@
 #This file is used to store all of the randomization functions that are present in this project.
 import datetime
 import random
+from datetime import date
 
 #Used for the random philosophy data grabbing.
 def philosophy_randomization():
@@ -33,3 +34,9 @@ def daily_randomization(section):
         case _: #Defaults to one if there is a section not included.
             number = random.randrange(1,1) 
             return number
+
+
+def daily_sample(section, population, k, today=None):
+    today = today or date.today().isoformat()
+    rng = random.Random(f"{section}-{today}")   # string seed: same result on every run
+    return rng.sample(population, k)

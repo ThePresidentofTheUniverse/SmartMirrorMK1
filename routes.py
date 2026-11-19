@@ -1,6 +1,6 @@
 #Used to handle the different functions for the front-end side of things.
 from flask import (Blueprint, render_template, jsonify, request)
-from database import (weather_retrieval, philosophy_retrieval, tasks_update) #Pulls the sql function to retrieve the weather.
+from database import (weather_retrieval, philosophy_retrieval, tasks_update, task_add_one) #Pulls the sql function to retrieve the weather.
 from daily_tasks import task_reader
 import weather_recommendations
 
@@ -48,6 +48,21 @@ def daily_task_data():
 #Function that recieves the data from the daily tasks list
 @api.route("/tasks/process", methods=['POST'])
 def task_process():
-    data = request.get_json() #Retrieves the data from JS
-    #Processes the data via python
-    return jsonify(tasks_update(data))#Returns the data to Javascript
+    data = request.get_json(silent=True)
+    if not data or "id" not in data:
+        return jsonify(error="missing id"), 400
+
+    if "completion_progress" in data:               # checkbox or slider: set a value
+        rows = tasks_update(data)
+        if not rows:
+            return jsonify(error="no row for this task today"), 404
+        return jsonify({"id": data["id"], "progress": rows[0][0]})
+
+    # button: one tap. The target comes from the server's own task list.
+    task = next((t for t in task_reader() if t["id"] == data["id"]), None)
+    if task is None:
+        return jsonify(error="unknown task"), 404
+    result = task_add_one(task["id"], float(task["completion"]))
+    if result is None:
+        return jsonify(error="no row for this task today"), 404
+    return jsonify(result)

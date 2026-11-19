@@ -194,6 +194,29 @@ def tasks_update(task_data):
 
     return rows
 
+#This is specifically used for the buttons
+def task_add_one(task_id, target):
+    today = datetime.today().strftime('%Y-%m-%d')
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE daily_tasks_data "
+            "SET completion_progress = MIN(completion_progress + 1, ?) "
+            "WHERE id = ? AND creation_date = ?",
+            (target, task_id, today),
+        )
+        if cursor.rowcount == 0:      # no row for this task today
+            return None
+        cursor.execute(
+            "SELECT completion_progress FROM daily_tasks_data WHERE id = ? AND creation_date = ?",
+            (task_id, today),
+        )
+        progress = cursor.fetchone()[0]
+        conn.commit()
+        return {"id": task_id, "progress": progress}
+    finally:
+        conn.close()
 
 #----------------------------------
 #RETREIVE STATEMENTS FOR TABLES
