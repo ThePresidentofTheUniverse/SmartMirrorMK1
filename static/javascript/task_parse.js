@@ -92,7 +92,7 @@ function renderTasks(task) {
 /*This function is used to grab the updated data when the user does something in the task list*/
 async function postUpdate(body, base_id, completion) {
     try {
-        const res = await fetch("/api/tasks/process", {
+        const res = await fetch("/data/tasks/process", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
@@ -158,7 +158,7 @@ function updatedata(progress, item_id, completion) {
 
 /*Updates the data dynamically*/
 async function refresh() {
-    const tasks =  await fetch("/api/tasks");
+    const tasks =  await fetch("/data/tasks");
     const data = await tasks.json();
     renderTasks((data))
 }

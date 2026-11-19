@@ -11,7 +11,7 @@
     font-weight: 400;
 }
 
-/*Header Style Rules*/
+/*HEADER STYLE RULES*/
 h1{
     font-weight: 800;
 }
@@ -96,11 +96,12 @@ h4{
   display: none;
 }
 
-/*HTML STYLE RULES*/
-
 /*BODY STYLE RULES*/
 
-/*MAIN STYLE RULES*/
+/*Changing Back-ground Style Rule*/
+body [target=_blank] {
+  background-color: yellow;
+}
 
 /*SECTION STYLE RULES*/
 section.top-label{

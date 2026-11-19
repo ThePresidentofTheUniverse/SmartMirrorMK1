@@ -34,7 +34,77 @@
         <script src="{{ url_for('static', filename='javascript/task_parse.js') }}" defer></script>
         {% endblock %}
     </head>
-    <body>
+    <!--Immediately sets the swatch colors based on time of day-->
+    {% if swatch == "late_evening" %}
+        <style>
+            :root {
+                --accent: #12544F;
+                --bs-body-bg: #092328;
+                --bs-body-color: #8BBB92;
+                --bs-boarder-color: #2A835F;
+            }
+        </style>
+    {% endif %}
+    {% if swatch == "evening" %}
+        <style>
+            :root {
+                --accent: #B9E4E8;
+                --bs-body-bg: #071B2B;
+                --bs-body-color: #167D8D;
+                --bs-boarder-color: #EEEEEE;
+            }
+        </style>
+    {% endif %}
+    {% if swatch == "after_noon" %}
+        <style>
+            body[data-type=evening] {
+                background-color: yellow;
+            }
+        </style>
+    {% endif %}
+    {% if swatch == "noon" %}
+        <style>
+            :root {
+                --accent: #76ABAE;
+                --bs-body-bg: #EFE8DD;
+                --bs-body-color: #303841;
+                --bs-boarder-color: #FF5722;
+            }
+        </style>
+    {% endif %}
+    {% if swatch == "late_morning" %}
+        <style>
+            
+        </style>
+    {% endif %}
+    {% if swatch == "mid_morning" %}
+        <style>
+            :root {
+                --accent: #F3D2AF;
+                --bs-body-bg: #09251C;
+                --bs-body-color: #F8EADC;
+                --bs-boarder-color: #A55704;
+            }
+        </style>
+    {% endif %}
+    {% if swatch == "morning_dark" %}
+        <style>
+            :root {
+                --accent: #715A5A;
+                --bs-body-bg: #37353E;
+                --bs-body-color: #D3DAD9;
+                --bs-boarder-color: #44444E;
+            }
+        </style>
+    {% endif %}
+    {% if swatch == "mid_night" %}
+        <style>
+            body[data-type=evening] {
+                background-color: yellow;
+            }
+        </style>
+    {% endif %}
+    <body data-type="evening">
         <!--bootstrap script-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         
@@ -100,9 +170,5 @@
             </area>
         {% block content %}{% endblock %}
         </main>
-
-        {% block scripts %}
-        
-        {% endblock %}
     </body>
 </html>

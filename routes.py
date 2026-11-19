@@ -1,7 +1,8 @@
 #Used to handle the different functions for the front-end side of things.
 from flask import (Blueprint, render_template, jsonify, request)
 from database import (weather_retrieval, philosophy_retrieval, tasks_update, task_add_one) #Pulls the sql function to retrieve the weather.
-from daily_tasks import task_reader
+from daily_tasks import task_reader #Pulls the data from the yaml and organizes it
+from dynamic_colors import time_switch #Grabs the initial current time.
 import weather_recommendations
 
 #Ussed to find and handle the templates and their css pages.
@@ -10,14 +11,21 @@ pages = Blueprint(
 )
 #Allows apis to communicate and pass data into the templates.
 api = Blueprint("api", __name__, url_prefix="/api")
+#Used for data running in program
+data = Blueprint("data", __name__, url_prefix="/data")
 
-#Default page
+#---------------
+# DEFAULT PAGE
+#---------------
+
+#The default page that loads data on start-up
 @pages.route("/")
 def index():
     weather_data = weather_retrieval()
     quote, author = philosophy_data()
     tasks_today = task_reader()
     recommended = weather_recommendations.recomendations(weather_data)
+    swatch = time_switch()
     return render_template(
         "front_end.html",
         title="Smart Mirror MK1",
@@ -25,8 +33,13 @@ def index():
         recommended=recommended,
         quote=quote,
         author=author,
-        tasks=tasks_today
+        tasks=tasks_today,
+        swatch=swatch
     )
+
+#-------------------
+# API ROUTES
+#-------------------
 
 #Weather Forecast for now and the next two hours
 @api.route("/weather")
@@ -40,13 +53,17 @@ def philosophy_data():
     quote, author = philosophy_retrieval()
     return quote, author
 
+#-------------------
+# DATA ROUTES
+#-------------------
+
 #Grabs the dictionaries of the daily tasks
-@api.route("/tasks")
+@data.route("/tasks")
 def daily_task_data():
     return jsonify(task_reader())
 
 #Function that recieves the data from the daily tasks list
-@api.route("/tasks/process", methods=['POST'])
+@data.route("/tasks/process", methods=['POST'])
 def task_process():
     data = request.get_json(silent=True)
     if not data or "id" not in data:
@@ -66,3 +83,8 @@ def task_process():
     if result is None:
         return jsonify(error="no row for this task today"), 404
     return jsonify(result)
+
+#Function that updates the color swatches
+@data.route("/swatch")
+def swatch_update():
+    return jsonify(time_switch())

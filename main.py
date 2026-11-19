@@ -15,10 +15,8 @@ from weather_checker import grab_data #Used to grab weather data
 import database #Used to store, retrieve and create tables and database.
 import app #Used to run the application
 import daily_tasks
-import datetime
-import weather_recommendations
 import alarm_clock
-
+import dynamic_colors
 
 
 def main():
@@ -38,6 +36,7 @@ def main():
     should_refresh = database.tasks_refresh()
     database.tasks_insertion(tasks,should_refresh)
 
+    #Misc features that do smaller various utilities
     alarm_clock.alarm()
 
     #builds the application
@@ -45,18 +44,9 @@ def main():
     #Runs the application
     service.run()
 
-#ORDER OF DATA TRANSFER TO TASK and SQLite
-#1: Tap box/button on html, fire click event (DONE)
-#2: JS event handler (function) sends a fetch request with POST to route (DONE)
-#3: Route validates the request (DONE)
-#4: Route function does a calculation and sends the data to SQLite (thru an update function) (DONE)
-#5: Route function collects data from SQLite and sends new data back to JS (DONE)
-#6: JS updates the data immediately, showing a proper response
-
-
 if __name__ == "__main__":
     main()
 
 
-#TODO: Lets tackle DAILY TASKS next.
+#TODO: Lets tackle color changing BG next.
 #TODO: It appears that database refresh is still causing errors upon initial bootup for some reason.

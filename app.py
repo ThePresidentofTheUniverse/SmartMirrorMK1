@@ -3,6 +3,7 @@ import os
 from flask import (Flask) #Imports the required module for visuals
 from routes import pages#Ports over the pages from routes.py
 from routes import api#Ports over the API data/pages from routes.py
+from routes import data#Ports over the data pages from routes.py
 
 #Builds the application
 def create_app(db_path):
@@ -15,4 +16,6 @@ def create_app(db_path):
     app.register_blueprint(pages)
     #Grabs data from the apis and boots it up
     app.register_blueprint(api)
+    #Grabs the data from the program-ran operations
+    app.register_blueprint(data)
     return app
