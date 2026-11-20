@@ -2,7 +2,7 @@
 var day = new Date(); /*Grabs current day and time*/
 var current_hour = day.getHours() /*Extracts the hour in military time*/
 console.log(current_hour)
-if (current_hour % 2 == 0){
+if (current_hour % 3 == 0){
     console.log("True")
 } else {
     console.log("false")
