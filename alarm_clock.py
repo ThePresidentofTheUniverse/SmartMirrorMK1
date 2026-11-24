@@ -1,7 +1,9 @@
 #This file is used to create and work with a basic alarm clock function.
 import yaml #Used to read the config file for alarms
 import datetime #Used to get the current day of the week
-from config import ALARM_PATH
+from playsound4 import playsound #Used to play the audio
+from config import ALARM_PATH, SOUND_PATH
+
 def alarm():
     #Grab the current time
     current_time = datetime.datetime.now()
@@ -33,4 +35,7 @@ def alarm():
         grab_timer = alarms[weekday] #grab data
     #Return the data
     return grab_timer
-          
+
+#This function is used to play the sound of the alarm
+def alarm_sound(time):
+        sound = playsound(SOUND_PATH, block=False, volume=100)
