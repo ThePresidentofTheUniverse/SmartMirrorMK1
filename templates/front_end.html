@@ -37,6 +37,11 @@
             {{ swatch | tojson }}
         </script>
         <script src="{{ url_for('static', filename='javascript/update_colors.js')}}" defer></script>
+        <!--Pulling Javascript for alarm clock functionality-->
+        <script type="application/json" id="alarm">
+            {{ alarm | tojson }}
+        </script>
+        <script src="{{url_for('static', filename='javascript/alarm_clock.js')}}" defer></script>
         {% endblock %}
     </head>
     <!--Immediately sets the swatch colors based on time of day-->
@@ -74,8 +79,8 @@
         <style id="noon">
             :root {
                 --accent-color: #76ABAE;
-                --background-color: #EFE8DD;
-                --text-color: #303841;
+                --background-color: #303841;
+                --text-color: #EFE8DD;
                 --border-color: #FF5722;
             }
         </style>
@@ -120,7 +125,7 @@
             }
         </style>
     {% endif %}
-    <body data-type="evening">
+    <body>
         <!--bootstrap script-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         

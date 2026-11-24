@@ -126,7 +126,6 @@ async function sendUpdate(task_input, identify_task, completion_id) {
     }
 }
 
-
 /*Function used to return the updated data*/
 function updatedata(progress, item_id, completion) {
     const n = item_id.replace("task_id", "");

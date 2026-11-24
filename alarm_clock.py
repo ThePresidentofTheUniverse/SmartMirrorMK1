@@ -25,12 +25,12 @@ def alarm():
         case _:
             weekday = "none"
 
+    #Set the timer storage to none
+    grab_timer = None
     #Opens the yaml file
     with open(ALARM_PATH, 'r') as y:
         alarms = yaml.load(y, Loader=yaml.SafeLoader) 
-
-        print(alarms['monday'])
-        print(alarms['tuesday'])
-        print(alarms['wednesday'])
-        print(alarms['thursday'])
+        grab_timer = alarms[weekday] #grab data
+    #Return the data
+    return grab_timer
           

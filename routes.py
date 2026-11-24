@@ -3,7 +3,8 @@ from flask import (Blueprint, render_template, jsonify, request)
 from database import (weather_retrieval, philosophy_retrieval, tasks_update, task_add_one) #Pulls the sql function to retrieve the weather.
 from daily_tasks import task_reader #Pulls the data from the yaml and organizes it
 from dynamic_colors import time_switch #Grabs the initial current time.
-import weather_recommendations
+import weather_recommendations #Used to grab weather recommendations
+import alarm_clock #Used to grab data for alarm clock.
 
 #Ussed to find and handle the templates and their css pages.
 pages = Blueprint(
@@ -26,6 +27,7 @@ def index():
     tasks_today = task_reader()
     recommended = weather_recommendations.recomendations(weather_data)
     swatch = time_switch()
+    alarm_time = alarm_clock.alarm()
     return render_template(
         "front_end.html",
         title="Smart Mirror MK1",
@@ -34,7 +36,8 @@ def index():
         quote=quote,
         author=author,
         tasks=tasks_today,
-        swatch=swatch
+        swatch=swatch,
+        alarm=alarm_time
     )
 
 #-------------------
@@ -84,7 +87,19 @@ def task_process():
         return jsonify(error="no row for this task today"), 404
     return jsonify(result)
 
+
 #Function that updates the color swatches
 @data.route("/swatch")
 def swatch_update():
     return jsonify(time_switch())
+
+#function that allows th alarm clock to receive data
+@data.route("/alarm")
+def clock_play():
+    return jsonify(alarm_clock())
+
+#function that allows javascript for clock to send data
+#@data.route("/alarm/process", methods=['POST']):
+#def clock_sleep():
+#    alarm = request.get_json(silent=True)
+

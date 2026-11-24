@@ -51,23 +51,20 @@ def task_reader():
             task['progress'] = progress.get(task_id, 0.0)
             tasks_today.append(task)
             total_tasks += 1
-
-        today_length = 1
-        today_task = ""
+            
         #Insert the weekday tasks into a list
         if tasks["weekly"][weekday] is not None: #Prevents None from being added in.
             weekday_tasks = tasks["weekly"][weekday]
+            for task_id, task in weekday_tasks.items():
+                if total_tasks >= 6:
+                    break
+                task['id'] = task_id
+                task['creation_date'] = date
+                task['progress'] = progress.get(task_id, 0.0)
+                tasks_today.append(task)
+                total_tasks += 1
         else:
             weekday_tasks = [] #init a empty dict instead to prevent nonetype from being added.
-
-        for task_id, task in weekday_tasks.items():
-            if total_tasks >= 6:
-                break
-            task['id'] = task_id
-            task['creation_date'] = date
-            task['progress'] = progress.get(task_id, 0.0)
-            tasks_today.append(task)
-            total_tasks += 1
         
         #Insert the random tasks into a list
         random_tasks = tasks["random"] or {}

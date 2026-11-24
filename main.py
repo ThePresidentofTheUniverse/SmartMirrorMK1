@@ -36,9 +36,6 @@ def main():
     should_refresh = database.tasks_refresh()
     database.tasks_insertion(tasks,should_refresh)
 
-    #Misc features that do smaller various utilities
-    alarm_clock.alarm()
-
     #builds the application
     service = app.create_app(DB_PATH)
     #Runs the application
