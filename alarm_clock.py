@@ -42,5 +42,5 @@ def alarm_sound(silence_status):
     sound_playing = False
     while(silence_status == False):
         if not sound_playing:
-            sound = playsound(SOUND_PATH, block=False, volume=100)
+            sound = playsound(SOUND_PATH)
         return silence_status 
