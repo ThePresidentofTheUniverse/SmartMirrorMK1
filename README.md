@@ -22,7 +22,7 @@ Here is a list of the modules required to install for the program to function as
 - Flask (python -m pip install flask) || run with command (flask --app app run) || if debugging run (flask --app app run --debug)
 - PyYAML (python -m pip install pyyaml)
 - Visual Studio Build Tools for C++ (required for PyYaml to function) || https://visualstudio.microsoft.com/visual-cpp-build-tools/
-- playsound4 (python -m pip install playsound4)
+- playsound4 (python -m pip install playsound4) || https://pypi.org/project/playsound4/
 - Bootstrap (Just for documentation purposes) || https://getbootstrap.com/docs/6.0/getting-started/install/
 - This site that helped me with understanding handling SQLite data: https://therenegadecoder.com/code/how-to-convert-sqlite3-rows-into-python-objects/
 

@@ -4,7 +4,7 @@ from database import (weather_retrieval, philosophy_retrieval, tasks_update, tas
 from daily_tasks import task_reader #Pulls the data from the yaml and organizes it
 from dynamic_colors import time_switch #Grabs the initial current time.
 import weather_recommendations #Used to grab weather recommendations
-from alarm_clock import alarm #Used to grab data for alarm clock.
+from alarm_clock import alarm, alarm_sound #Used to grab data for alarm clock.
 
 #Ussed to find and handle the templates and their css pages.
 pages = Blueprint(
@@ -101,7 +101,9 @@ def clock_check():
 #function that allows javascript for clock to send data
 @data.route("/alarm/play", methods=['POST'])
 def clock_sound():
-    alarm = request.get_json(silent=True)
+    alarm = request.get_json(silent=True) #Send to python program that alarm has not been silenced
+    silenced = alarm_sound(alarm) #Python returns status to verify alarm is still sounding
+    return silenced #Sends it straight to JS, same-day shipping
 
 #Function that silences the alarm
 @data.route("/alarm/silence", methods=['POST'])
