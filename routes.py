@@ -105,8 +105,3 @@ def clock_sound():
     silenced = alarm_sound(alarm) #Python returns status to verify alarm is still sounding
     return silenced #Sends it straight to JS, same-day shipping
 
-#Function that silences the alarm
-@data.route("/alarm/silence", methods=['POST'])
-def clock_silence():
-    alarm = request.get_json(silent=True)
-

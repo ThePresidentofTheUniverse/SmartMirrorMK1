@@ -37,10 +37,9 @@ def alarm():
     return grab_timer
 
 #This function is used to play the sound of the alarm
+
 def alarm_sound(silence_status):
     #Continuous loop of sound until said otherwise
-    sound_playing = False
     while(silence_status == False):
-        if not sound_playing:
-            sound = playsound(SOUND_PATH)
+        sound = playsound(SOUND_PATH, block=False, volume=100)
         return silence_status 
