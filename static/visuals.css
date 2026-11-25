@@ -205,6 +205,12 @@ ul.task-board{
   text-align: right;
 }
 
+/*BUTTON STYLE RULES*/
+#alarm_button{
+  padding-left: 1em;
+  visibility: hidden;
+}
+
 /*OTHER STYLE RULES I ADDED*/
 area.right{
   float: right;

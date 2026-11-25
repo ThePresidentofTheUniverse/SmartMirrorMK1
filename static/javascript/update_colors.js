@@ -1,13 +1,8 @@
-/*Declare global variables that obtain the current time*/
-const thirdHour = 10800000; /*A constant value of a three-hour timespan.*/
-const full_day = 86400000; /*A full-day in milliseconds.*/
-
 let timer; /*Initialize a empty object to hold the timeout function*/
 let time_name; /*Initialize an empty object to hold the name from python*/
 
 /*Organizes the data from the JSON data pulled from the routes.*/
 function updateSwatch(time){
-    console.log(time);
     if (time != time_name){
         time_name = time
         //Switch-case that is used to allow an easy swap of the time.
@@ -86,7 +81,6 @@ async function refresh() {
         console.error("Data grab failed: ", error)
     } finally {
         timer = setTimeout(() => {
-        console.log(current_ms);
         //Restarts the timeout automatically
         refresh()
     }, 5000);
@@ -94,4 +88,4 @@ async function refresh() {
 }
 
 //run the refresh to start it.
-refresh()
+refresh();

@@ -27,16 +27,16 @@ def main():
     #should_refresh = database.weather_refresh() #Clears the table, so new data does not over-flow.
     #should_refresh = database.weather_insertion(weather_data, should_refresh)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
 
-    #database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
+    database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
     #Runs the code for the task modules
-    #tasks = daily_tasks.task_reader()
-    #should_refresh = database.tasks_refresh()
-    #database.tasks_insertion(tasks,should_refresh)
+    tasks = daily_tasks.task_reader()
+    should_refresh = database.tasks_refresh()
+    database.tasks_insertion(tasks,should_refresh)
 
     #builds the application
-    #service = app.create_app(DB_PATH)
+    service = app.create_app(DB_PATH)
     #Runs the application
-    #service.run()
+    service.run()
 
 if __name__ == "__main__":
     main()

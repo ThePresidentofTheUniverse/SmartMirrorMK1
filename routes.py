@@ -4,7 +4,7 @@ from database import (weather_retrieval, philosophy_retrieval, tasks_update, tas
 from daily_tasks import task_reader #Pulls the data from the yaml and organizes it
 from dynamic_colors import time_switch #Grabs the initial current time.
 import weather_recommendations #Used to grab weather recommendations
-import alarm_clock #Used to grab data for alarm clock.
+from alarm_clock import alarm #Used to grab data for alarm clock.
 
 #Ussed to find and handle the templates and their css pages.
 pages = Blueprint(
@@ -27,7 +27,7 @@ def index():
     tasks_today = task_reader()
     recommended = weather_recommendations.recomendations(weather_data)
     swatch = time_switch()
-    alarm_time = alarm_clock.alarm()
+    alarm_time = alarm()
     return render_template(
         "front_end.html",
         title="Smart Mirror MK1",
@@ -95,11 +95,16 @@ def swatch_update():
 
 #function that allows th alarm clock to receive data
 @data.route("/alarm")
-def clock_play():
-    return jsonify(alarm_clock())
+def clock_check():
+    return jsonify(alarm())
 
 #function that allows javascript for clock to send data
-#@data.route("/alarm/process", methods=['POST']):
-#def clock_sleep():
-#    alarm = request.get_json(silent=True)
+@data.route("/alarm/play", methods=['POST'])
+def clock_sound():
+    alarm = request.get_json(silent=True)
+
+#Function that silences the alarm
+@data.route("/alarm/silence", methods=['POST'])
+def clock_silence():
+    alarm = request.get_json(silent=True)
 

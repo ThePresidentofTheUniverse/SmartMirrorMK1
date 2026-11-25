@@ -149,7 +149,7 @@ function updatedata(progress, item_id, completion) {
     // Cross off and lock finished goals (limits only display their numbers)
     if (taskTypes[n] === "goal") {
         if (line) {
-            line.style.color = done ? "gray" : "#8BBB92";
+            line.style.color = done ? "gray" : "#00000";
             line.style.textDecoration = done ? "line-through" : "none";
         }
     }
