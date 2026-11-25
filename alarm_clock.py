@@ -3,6 +3,7 @@ import yaml #Used to read the config file for alarms
 import datetime #Used to get the current day of the week
 from playsound4 import playsound #Used to play the audio
 from config import ALARM_PATH, SOUND_PATH
+import threading
 
 def alarm():
     #Grab the current time
@@ -37,9 +38,27 @@ def alarm():
     return grab_timer
 
 #This function is used to play the sound of the alarm
-
+#Testing for linux, plays but does not get stopped properly, still does not play audio on linux
+alarm_thread = None
+alarm_stop = threading.Event()
 def alarm_sound(silence_status):
+    global alarm_thread
+    def play_loop():
+        while not alarm_stop.is_set():
+            playsound(SOUND_PATH, block=True)
+    if alarm_thread is None or not alarm_thread.is_alive():
+        alarm_stop.clear()
+        alarm_thread = threading.Thread(
+            target=play_loop,
+            daemon=True
+        )
+        alarm_thread.start()
+
+def silence_alarm():
+    alarm_stop/set()
+
+#def alarm_sound(silence_status):
     #Continuous loop of sound until said otherwise
-    while(silence_status == False):
-        sound = playsound(SOUND_PATH, block=False, volume=100)
-        return silence_status 
+#    while(silence_status == False):
+#        sound = playsound(SOUND_PATH, block=False, volume=100)
+#        return silence_status 
