@@ -1,9 +1,10 @@
 #This file is used to create and work with a basic alarm clock function.
 import yaml #Used to read the config file for alarms
+import threading #This import is specifically so audio can be looped and played on Linux devices
 import datetime #Used to get the current day of the week
 from playsound4 import playsound #Used to play the audio
 from config import ALARM_PATH, SOUND_PATH
-import threading
+import time
 
 def alarm():
     #Grab the current time
@@ -38,8 +39,10 @@ def alarm():
     return grab_timer
 
 #This function is used to play the sound of the alarm
+
 def alarm_sound(silence_status):
     #Continuous loop of sound until said otherwise
     while(silence_status == False):
         sound = playsound(SOUND_PATH, block=False, volume=100)
-        return silence_status 
+        time.sleep(5)
+        return silence_status
