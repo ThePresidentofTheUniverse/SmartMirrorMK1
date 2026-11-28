@@ -140,16 +140,14 @@ section.task-board{
 
 section.quote-board{
   margin-top: 1em;
+  margin-right: .01em;
   width: 50%;
-  max-width: 25em;
   float: right;
-  position: relative;
-  font-size: small;
   align-items: flex-start;
   background-color: var(--accent-color);
   border: var(--border-color);
   border-style: solid;
-  border-radius: 20px;   
+  border-radius: 20px;
 }
 
 /*DIV STYLE RULES*/
@@ -212,11 +210,13 @@ ul.task-board{
 }
 
 /*OTHER STYLE RULES I ADDED*/
-area.right{
+section.right{
+  margin-top: 1em;
+  width: 40%;
+  font-size: medium;
   float: right;
-}
-area.left{
-  float: left;
+  align-items: flex-start;
+  margin-right: 1em;
 }
 
 

@@ -20,10 +20,10 @@ function updateSwatch(time){
                 document.documentElement.style.setProperty('--border-color', '#EEEEEE');
                 break;
             case "after_noon":
-                document.documentElement.style.setProperty('--accent-color', '#90CAF9');
-                document.documentElement.style.setProperty('--background-color', '#0D47A1');
-                document.documentElement.style.setProperty('--text-color', '#2196F3');
-                document.documentElement.style.setProperty('--border-color', '#E3F2FD');
+                document.documentElement.style.setProperty('--accent-color', '#612D53');
+                document.documentElement.style.setProperty('--background-color', '#2C2C2C');
+                document.documentElement.style.setProperty('--text-color', '#F3F4F4');
+                document.documentElement.style.setProperty('--border-color', '#853953');
                 break;
             case "noon":
                 document.documentElement.style.setProperty('--accent-color', '#76ABAE');
@@ -32,22 +32,22 @@ function updateSwatch(time){
                 document.documentElement.style.setProperty('--border-color', '#FF5722');
                 break;
             case "late_morning":
-                document.documentElement.style.setProperty('--accent-color', '#B0BA99');
-                document.documentElement.style.setProperty('--background-color', '#4E220F');
-                document.documentElement.style.setProperty('--text-color', '#F7F1DE');
-                document.documentElement.style.setProperty('--border-color', '#9D6638');
+                document.documentElement.style.setProperty('--accent-color', '#150050');
+                document.documentElement.style.setProperty('--background-color', '#000000');
+                document.documentElement.style.setProperty('--text-color', '#FB2576');
+                document.documentElement.style.setProperty('--border-color', '#3F0071');
                 break;
             case "mid_morning":
-                document.documentElement.style.setProperty('--accent-color', '#F3D2AF');
-                document.documentElement.style.setProperty('--background-color', '#09251C');
-                document.documentElement.style.setProperty('--text-color', '#F8EADC');
-                document.documentElement.style.setProperty('--border-color', '#A55704');
+                document.documentElement.style.setProperty('--accent-color', '#1F150C');
+                document.documentElement.style.setProperty('--background-color', '#000000');
+                document.documentElement.style.setProperty('--text-color', '#E1DCC9');
+                document.documentElement.style.setProperty('--border-color', '#412D15');
                 break;
             case "morning_dark":
-                document.documentElement.style.setProperty('--accent-color', '#715A5A');
-                document.documentElement.style.setProperty('--background-color', '#37353E');
-                document.documentElement.style.setProperty('--text-color', '#D3DAD9');
-                document.documentElement.style.setProperty('--border-color', '#44444E');
+                document.documentElement.style.setProperty('--accent-color', '#830000');
+                document.documentElement.style.setProperty('--background-color', '#000000');
+                document.documentElement.style.setProperty('--text-color', '#FF0000');
+                document.documentElement.style.setProperty('--border-color', '#BC0202');
                 break;
             case "midnight":
                 document.documentElement.style.setProperty('--accent-color', '#0B192C');

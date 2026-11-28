@@ -68,10 +68,10 @@
     {% if swatch == "after_noon" %}
         <style>
             :root {
-                --accent-color: #90CAF9;
-                --background-color: #0D47A1;
-                --text-color: #2196F3;
-                --border-color: #E3F2FD;
+                --accent-color: #612D53;
+                --background-color: #2C2C2C;
+                --text-color: #F3F4F4;
+                --border-color: #853953;
             }
         </style>
     {% endif %}
@@ -88,30 +88,30 @@
     {% if swatch == "late_morning" %}
         <style>
             :root {
-                --accent-color: #B0BA99;
-                --background-color: #4E220F;
-                --text-color: #F7F1DE;
-                --border-color: #9D6638;
+                --accent-color: #150050;
+                --background-color: #000000;
+                --text-color: #FB2576;
+                --border-color: #3F0071;
             }
         </style>
     {% endif %}
     {% if swatch == "mid_morning" %}
         <style>
             :root {
-                --accent-color: #F3D2AF;
-                --background-color: #09251C;
-                --text-color: #F8EADC;
-                --border-color: #A55704;
+                --accent-color: #1F150C;
+                --background-color: #000000;
+                --text-color: #E1DCC9;
+                --border-color: #412D15;
             }
         </style>
     {% endif %}
     {% if swatch == "morning_dark" %}
         <style>
             :root {
-                --accent-color: #715A5A;
-                --background-color: #37353E;
-                --text-color: #D3DAD9;
-                --border-color: #44444E;
+                --accent-color: #830000;
+                --background-color: #000000;
+                --text-color: #FF0000;
+                --border-color: #BC0202;
             }
         </style>
     {% endif %}
@@ -136,7 +136,7 @@
                 <!--Alarm function-->
                 <span id="alarm_button"><button onclick="silenceAlarm()">SILENCE</button></span>
             </section>
-            <area class="left">
+            <section class="left">
                 <!--Weather board-->
                 <section class="weather-board">
                     <div class="weather-now">
@@ -170,8 +170,8 @@
                         <p>{{ recommended | default('No recommendations, have a nice day!')}}</p>
                     </div>
                 </section>
-            </area>
-            <area class="right">
+            </section>
+            <section class="right">
                 <!--Daily Tasks-->
                 <section class="task-board">
                     <h3 class="right-task">Tasks for Today</h3>
@@ -190,7 +190,7 @@
                     <p class="center-quote">{{quote | default('The fear of imperfection will make you stagnant.')}}</p>
                     <p class="center-quote">{{author | default('Nolan Abbott')}}</p>
                 </section>
-            </area>
+            </section>
         {% block content %}{% endblock %}
         </main>
     </body>
