@@ -219,6 +219,24 @@ section.right{
   margin-right: 1em;
 }
 
+/*MEDIA QUERIES*/
+/*For vertical 24-inch monitors*/
+@media (min-width: 1000px) {
+  section.right{
+    width: 35%;
+  }
+  section.task-board{
+    width:100%;
+    padding-left: 0em;
+  }
+  section.quote-board{
+    width: 85%;
+  }
+  section.weather-board{
+    width:60%;
+    padding-right: 0em;
+  }
+}
 
 /*CUSTOM FONTS*/
 @font-face {
