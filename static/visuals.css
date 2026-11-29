@@ -219,6 +219,27 @@ section.right{
   margin-right: 1em;
 }
 
+/*INPUT STYLE SECTION*/
+input[type="checkbox"] {
+  width: 3rem;
+  height: 3rem;
+}
+
+input[type="button"]{
+  min-height: 3.5rem;
+  min-width: 3.5rem;
+  font-size: 1.25rem;
+  touch-action: manipulation;
+}
+
+input[type="range"]{
+  height: 3rem;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
 /*MEDIA QUERIES*/
 /*For vertical 24-inch monitors*/
 @media (min-width: 1000px) {
