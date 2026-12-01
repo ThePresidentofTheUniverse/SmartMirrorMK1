@@ -33,6 +33,9 @@ The following APIs were used for this project.
 - ipify: https://api.ipify.org
 - SQLite: https://www.sqlite.org/
 
+### Systemd service files and timers
+For this project to run and update data automatically as the day progresses, some systemd timers and service files were created. They can be found in the *deploy/systemd* directory in this project. To use these services and timers put them in *~/.config/systemd/user/*
+
 ## Program Features
 - Clock/Alarm: At the top of the program's screen, there is a 12-hour clock to show the current time. Additionally, when the alarm function goes off, the snooze button will appear up here as well, allowing you to silence it. The alarm plays audio, with it playing three beeps in succession, taking a short rest, and then playing the three beeps again.
 - Current Weather: On the left side of the program, there is a large section that shows the current weather now, the weather an hour from now, and the weather two hours from now. With the systemd file, this data is updated every fifteen minutes. This section will also give you some basic recommendations when it comes to what you should wear for today or expect for today.

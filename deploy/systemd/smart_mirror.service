@@ -1,0 +1,15 @@
+[Unit]
+Description=Main service used to run SmartMirrorMK1
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=5
+WorkingDirectory= %h/smart_mirror_mk1/SmartMirrorMK1
+Environment=PYTHONUNBUFFERED=1
+ExecStart= %h/smart_mirror_mk1/SmartMirrorMK1/.venv/bin/python %h/smart_mirror_mk1/SmartMirrorMK1/main.py
+
+[Install]
+WantedBy=default.target

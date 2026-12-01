@@ -1,0 +1,16 @@
+[Unit]
+Description=Philosophy API Data Puller
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Restart=always
+RestartSec=10
+User=nabbott
+Group=nogroup
+StandardOutput=journal
+StandardError=journal
+ExecStart=/home/nabbott/smart_mirror_mk1/SmartMirrorMK1/daily_philosoph.py
+
+[Install]
+WantedBy=multi-user.target

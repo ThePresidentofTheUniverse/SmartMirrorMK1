@@ -5,6 +5,7 @@ from requests.exceptions import JSONDecodeError #Used to provide error checking 
 
 #takes in the URL to call and get a response
 def api_calling(url):
+    print(url)
     #Big try-catch statement used to verify that the link is working properly
     try:
         response = requests.get(url, timeout=10)
