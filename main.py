@@ -23,12 +23,14 @@ def main():
 
     database.table_builder() #Executes the function to create tables for the database. Also builds the database as well if not detected.
     should_refresh = database.weather_refresh() #Clears the table, so new data does not over-flow.
+    print(should_refresh)
     database.weather_insertion(weather_data, should_refresh)#Takes in the JSON data and stores it in the DB, allowing us to only hit the API once per day and not worry about connection loss.
 
     database.philosophy_insertion()#Inserts the initial set of philosphical information into the table.
     #Runs the code for the task modules
     tasks = daily_tasks.task_reader()
     should_refresh = database.tasks_refresh()
+    print(should_refresh)
     database.tasks_insertion(tasks,should_refresh)
 
     #builds the application
