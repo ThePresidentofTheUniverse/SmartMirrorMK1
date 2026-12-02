@@ -28,6 +28,7 @@ Here is a list of the modules required to install for the program to function as
 
 ### APIs & other non-Python stuff
 The following APIs were used for this project.
+- Philosophy API: https://philosophyapi.pythonanywhere.com
 - Open-Meteo: https://open-meteo.com/
 - IP Geolocation: https://ip-api.com/
 - ipify: https://api.ipify.org
