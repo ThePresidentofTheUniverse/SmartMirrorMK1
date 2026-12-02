@@ -99,6 +99,7 @@ def weather_insertion(weather_data, refresh):
 def philosophy_insertion():
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
+    connectionError = False #Used to determine if there was a connection error.
 
     #Checks total rows inserted
     cursor.execute("SELECT COUNT(*) FROM stored_philosophy_data")
@@ -113,24 +114,27 @@ def philosophy_insertion():
         rows = [] #Initialize null list
         while post_id < 15:
             philosophy_data = grab_philosophy_data() #This forces the number to reroll each time.
-
-            if philosophy_data["id"] in id_list:
-                print("Duplicate id grabbed; skipping over it.") #Preventing duplicate entries
-            else:
-                id_list.append(philosophy_data["id"]) #Adds id to list
-                rows.append(philosophy_data) #Adds philosophy data to list
+            if(philosophy_data is not None): #Prevents null data from crashing the program
+                if philosophy_data["id"] in id_list:
+                    print("Duplicate id grabbed; skipping over it.") #Preventing duplicate entries
+                else:
+                    id_list.append(philosophy_data["id"]) #Adds id to list
+                    rows.append(philosophy_data) #Adds philosophy data to list
+                    post_id += 1
+            else: #Stops while loop
                 post_id += 1
-
-        #Updates the key in each row in the dictionary
-        for row in rows:
-            date = datetime.today().strftime('%Y-%m-%d')
-            row["idea_id"] = row.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
-            row["quote"] = row.pop("quote")
-            row["author"] = row.pop("author")
-            row["creation_date"] = date
-        
-        insert_statement = "INSERT INTO stored_philosophy_data (idea_id, quote, author, creation_date) VALUES (:idea_id, :quote, :author, :creation_date)"
-        cursor.executemany(insert_statement, rows)
+                connectionError = True
+                print("Unable to connect to Philosophy API. No data was grabbed.")
+        if(not connectionError):
+            #Updates the key in each row in the dictionary
+            for row in rows:
+                date = datetime.today().strftime('%Y-%m-%d')
+                row["idea_id"] = row.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
+                row["quote"] = row.pop("quote")
+                row["author"] = row.pop("author")
+                row["creation_date"] = date
+            insert_statement = "INSERT INTO stored_philosophy_data (idea_id, quote, author, creation_date) VALUES (:idea_id, :quote, :author, :creation_date)"
+            cursor.executemany(insert_statement, rows)
 
         conn.commit()
         conn.close()
@@ -145,24 +149,25 @@ def philosophy_insertion():
         loop = True
         while loop:
             philosophy_data = grab_philosophy_data() #This grabs the data at random once.
-            if philosophy_data["id"] not in current_idea_id:
+            if(philosophy_data is not None):
+                if philosophy_data["id"] not in current_idea_id:
 
-                #Updates the key in the data it grabbed
-                philosophy_data["idea_id"] = philosophy_data.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
-                philosophy_data["quote"] = philosophy_data.pop("quote")
-                philosophy_data["author"] = philosophy_data.pop("author")
-                philosophy_data["creation_date"] = date
-                
-                #Used to randomly insert data based on the date.
-                number = daily_randomization("philosophy_replace")
-                #Write update statement for SQLite.
-                update_statement = f"UPDATE stored_philosophy_data SET idea_id = (:idea_id), quote = (:quote), author = (:author), creation_date = (:creation_date) WHERE id = {number}"
+                    #Updates the key in the data it grabbed
+                    philosophy_data["idea_id"] = philosophy_data.pop("id") #Changes the id key to idea_id instead to prevent weird data insertion issue.
+                    philosophy_data["quote"] = philosophy_data.pop("quote")
+                    philosophy_data["author"] = philosophy_data.pop("author")
+                    philosophy_data["creation_date"] = date
+                    
+                    #Used to randomly insert data based on the date.
+                    number = daily_randomization("philosophy_replace")
+                    #Write update statement for SQLite.
+                    update_statement = f"UPDATE stored_philosophy_data SET idea_id = (:idea_id), quote = (:quote), author = (:author), creation_date = (:creation_date) WHERE id = {number}"
 
-                #Execute and save update
-                cursor.execute(update_statement, philosophy_data)
-                conn.commit()
-                conn.close()
-                loop = False #Kill loop
+                    #Execute and save update
+                    cursor.execute(update_statement, philosophy_data)
+                    conn.commit()
+            conn.close()
+            loop = False #Kill loop
 
 #Inserts daily task data into the table. This is used to track the progress of the data
 def tasks_insertion(task_data, refresh):
@@ -282,8 +287,6 @@ def weather_refresh(override):
         cursor.execute("SELECT creation_date FROM weather_data")
         for row in cursor.fetchall():
             creation_date = row[0]
-            print(creation_date)
-            print(date)
         if (creation_date != date):
             should_refresh = True
             for number in range(1,26):

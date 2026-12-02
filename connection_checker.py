@@ -37,12 +37,16 @@ def api_calling(url):
                 print(f"HTTP error for \"{url}\": ", error) #Default case for if something is not matched correctly.      
     except JSONDecodeError:
         print(f"The server for API \"{url}\" did not return valid JSON")
+        return None
     except requests.exceptions.Timeout:
         print(f"The request for API \"{url}\" timed out.")
+        return None
     except requests.exceptions.ConnectionError:
         print(f"Unable to connect to the following API: \"{url}\"")
+        return None
     except requests.exceptions.RequestException as error:
         print(f"Request failed for API \"{url}\": ", error)
+        return None
     except ValueError:
         print(f"The following API returned invalid data: {url}")
     return None #This is used if no data has been returned.
