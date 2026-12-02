@@ -1,0 +1,10 @@
+[Unit]
+Description=Runs an update early in the morning to pull new tasks.
+
+[Timer]
+OnCalendar=*-*-* 00:05:00
+Persistent=true
+RandomizedDelaySec=1m
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=Updates the task data for the database
+StartLimitBurst=10
+StartLimitIntervalSec=600
+
+[Service]
+Type=simple
+Restart=on-failure
+WorkingDirectory=/SmartMirrorMK1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/SmartMirrorMK1/.venv/bin/python3 /SmartMirrorMK1/dynamic_updates/tasks_dynamic_updates.py
+
+[Install]
+WantedBy=default.target

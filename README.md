@@ -34,7 +34,7 @@ The following APIs were used for this project.
 - SQLite: https://www.sqlite.org/
 
 ### Systemd service files and timers
-For this project to run and update data automatically as the day progresses, some systemd timers and service files were created. They can be found in the *deploy/systemd* directory in this project. To use these services and timers put them in */etc/systemd/system/*
+For this project to run and update data automatically as the day progresses, some systemd timers and service files were created. They can be found in the *deploy/systemd* directory in this project. To use these services and timers put them in */etc/systemd/system/*. For each directory, sub directory and python script, you will need to grant executable permission (*sudo chmod +x /folder/path/here*).
 **NOTICE:** If you want the data to be able to update dynamically while Flask runs, run this in the sqlite3 terminal: *PRAGMA journal_mode=WAL;*
 
 ### Autostart the program
