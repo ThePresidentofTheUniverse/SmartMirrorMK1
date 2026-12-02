@@ -268,7 +268,7 @@ def task_completion_retrieval():
 #----------------------------------
 
 # Used to clear the data in table for new data to be inserted.
-def weather_refresh():
+def weather_refresh(override):
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
     date = datetime.today().strftime('%Y-%m-%d')
@@ -292,6 +292,12 @@ def weather_refresh():
     if(post_id == 0):
         should_refresh = True
 
+    #This here is used to override the above and refresh the data anyways if needed
+    if(override == True):
+        should_refresh = True
+        for number in range(1,26):
+            cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
+            
     conn.commit() #Applies the changes
     conn.close() #Closes the connection to the database.
 
