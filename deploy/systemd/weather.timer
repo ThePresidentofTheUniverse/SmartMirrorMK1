@@ -1,0 +1,10 @@
+[Unit]
+Description=Runs the weather updater to update the weather every day at 00:05 in the morning
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=1m
+
+[Install]
+WantedBy=timers.target

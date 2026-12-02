@@ -1,0 +1,10 @@
+[Unit]
+Description=Runs python to update the philosophy data
+
+[Timer]
+OnCalendar=*-*-* 00:05:00
+Persistent=true
+RandomizedDelaySec=1m
+
+[Install]
+WantedBy=timers.target

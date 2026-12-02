@@ -28,13 +28,18 @@ Here is a list of the modules required to install for the program to function as
 
 ### APIs & other non-Python stuff
 The following APIs were used for this project.
+- Philosophy API: https://philosophyapi.pythonanywhere.com
 - Open-Meteo: https://open-meteo.com/
 - IP Geolocation: https://ip-api.com/
 - ipify: https://api.ipify.org
 - SQLite: https://www.sqlite.org/
 
 ### Systemd service files and timers
-For this project to run and update data automatically as the day progresses, some systemd timers and service files were created. They can be found in the *deploy/systemd* directory in this project. To use these services and timers put them in *~/.config/systemd/user/*
+For this project to run and update data automatically as the day progresses, some systemd timers and service files were created. They can be found in the *deploy/systemd* directory in this project. To use these services and timers put them in */etc/systemd/system/*. For each directory, sub directory and python script, you will need to grant executable permission (*sudo chmod +x /folder/path/here*).
+**NOTICE:** If you want the data to be able to update dynamically while Flask runs, run this in the sqlite3 terminal: *PRAGMA journal_mode=WAL;*
+
+### Autostart the program
+To have the program automatically get pulled up at initial boot, set Firefox to *Autostart* in the *Apps* section of the Linux settings. After that go to the *Settings* in Firefox and type *default* into the setting's searchbar. Look for the **Homepage** section and set it to a *Custom URLs...*. Add the following loop-back address so the program can pull it on boot-up: *http://127.0.0.1:5000*. If you want it to default to fullscreen, find or use this auto-fullscreen addon for Firefox: https://addons.mozilla.org/en-US/firefox/addon/autofullscreen/
 
 ## Program Features
 - Clock/Alarm: At the top of the program's screen, there is a 12-hour clock to show the current time. Additionally, when the alarm function goes off, the snooze button will appear up here as well, allowing you to silence it. The alarm plays audio, with it playing three beeps in succession, taking a short rest, and then playing the three beeps again.

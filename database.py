@@ -268,7 +268,7 @@ def task_completion_retrieval():
 #----------------------------------
 
 # Used to clear the data in table for new data to be inserted.
-def weather_refresh():
+def weather_refresh(override):
     conn = sqlite3.connect(DB_PATH) #Connects to the database. Automatically creates the DB if it does not exist
     cursor = conn.cursor() #Allows queries to be executed
     date = datetime.today().strftime('%Y-%m-%d')
@@ -277,16 +277,27 @@ def weather_refresh():
     #used to prevent crash if table is empty.
     cursor.execute("SELECT COUNT(*) FROM weather_data")
     for row in cursor.fetchall():
-        post_id = row[0]   
+        post_id = row[0]
     if (post_id > 0): #This is used to prevent the table from deleting nothing, which prevents crashing.
         cursor.execute("SELECT creation_date FROM weather_data")
         for row in cursor.fetchall():
             creation_date = row[0]
+            print(creation_date)
+            print(date)
         if (creation_date != date):
             should_refresh = True
             for number in range(1,26):
                 cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
+    #This is used for if the table has no data at all
+    if(post_id == 0):
+        should_refresh = True
 
+    #This here is used to override the above and refresh the data anyways if needed
+    if(override == True):
+        should_refresh = True
+        for number in range(1,26):
+            cursor.execute(f"DELETE FROM weather_data WHERE hour = {number}") #Clears the rows
+            
     conn.commit() #Applies the changes
     conn.close() #Closes the connection to the database.
 
@@ -313,6 +324,9 @@ def tasks_refresh():
             should_refresh = True
             for number in range(1,7):
                 cursor.execute(f"DELETE FROM daily_tasks_data")
+    #This is used for if the table has no data at all
+    if(post_id == 0):
+        should_refresh = True
 
     conn.commit() #Applies the changes
     conn.close() #Closes the connection
